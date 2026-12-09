@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Centralised Endpoint Security with Wazuh SIEM | Dinushi Gunawardhana</title>
+  <meta name="description" content="Case study: integrating ClamAV with Wazuh SIEM to centrally monitor antivirus detections on Windows and Linux endpoints." />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <!--
+    CASE STUDY TEMPLATE
+    Copy this file for each project (e.g. secure-remote-access.html) and keep the same 8 headings.
+    Use screenshots from your HOME LAB, not your employer's systems. Blur IPs, hostnames and usernames.
+  -->
+  <article class="case">
+    <a class="back" href="../index.html#projects">← Back to projects</a>
+    <p class="eyebrow">Case study · Security</p>
+    <h1>Centralised Endpoint Security with Wazuh SIEM</h1>
+    <ul class="meta stack"><li>Wazuh</li><li>ClamAV</li><li>Ubuntu</li><li>Windows 11</li><li>2026</li></ul>
+
+    <h2>1. Problem</h2>
+    <p>Antivirus ran separately on each device, so nobody could see detections across the fleet in one place. A threat on one laptop could go unnoticed until a user reported it.</p>
+
+    <h2>2. Architecture</h2>
+    <figure>
+      <div class="placeholder">Add your diagram here (draw.io or Excalidraw, exported as SVG)</div>
+      <figcaption>Endpoints (Windows and Linux) run the Wazuh agent and ClamAV. Agents forward ClamAV logs to the Wazuh manager, which raises alerts on the dashboard.</figcaption>
+    </figure>
+
+    <h2>3. What I built</h2>
+    <ol>
+      <li>Deployed the Wazuh manager, indexer and dashboard on an Ubuntu server.</li>
+      <li>Installed the Wazuh agent on Windows and Linux endpoints and enrolled them.</li>
+      <li>Installed ClamAV and configured scheduled scans with <code>cron</code> (Linux) and Task Scheduler (Windows).</li>
+      <li>Configured the agents to collect ClamAV logs, and enabled Wazuh's ClamAV decoders and rules.</li>
+      <li>Set alert levels so malware detections show as high-severity alerts.</li>
+    </ol>
+<pre><code>&lt;!-- /var/ossec/etc/ossec.conf on a Linux agent (sanitised example) --&gt;
+&lt;localfile&gt;
+  &lt;log_format&gt;syslog&lt;/log_format&gt;
+  &lt;location&gt;/var/log/clamav/clamav.log&lt;/location&gt;
+&lt;/localfile&gt;</code></pre>
+
+    <h2>4. Security considerations</h2>
+    <ul>
+      <li>Agent enrolment protected with a password, and manager ports limited to the internal network.</li>
+      <li>Dashboard behind HTTPS with non-default admin credentials.</li>
+      <li>Virus definitions updated daily with <code>freshclam</code>.</li>
+    </ul>
+
+    <h2>5. Testing and evidence</h2>
+    <p>I used the harmless EICAR test file to confirm detection end to end: ClamAV flagged the file, the agent forwarded the log, and Wazuh raised an alert within seconds.</p>
+    <figure>
+      <div class="placeholder">Add a screenshot of the EICAR alert in the Wazuh dashboard</div>
+      <figcaption>EICAR test detection shown in Wazuh (lab environment).</figcaption>
+    </figure>
+
+    <h2>6. Results</h2>
+    <ul>
+      <li>One dashboard for antivirus detections across Windows and Linux devices.</li>
+      <li>Automatic scheduled scans instead of manual checks.</li>
+      <li>Detection confirmed working through repeatable tests.</li>
+    </ul>
+
+    <h2>7. What I'd do next</h2>
+    <ul>
+      <li>Add Sysmon on Windows and map alerts to MITRE ATT&amp;CK techniques.</li>
+      <li>Enable File Integrity Monitoring on critical folders.</li>
+      <li>Forward AWS CloudTrail logs so one SIEM covers on-prem and cloud.</li>
+    </ul>
+
+    <h2>8. Links</h2>
+    <p><a class="accent" href="https://github.com/Dinu-Gunawardhana" target="_blank" rel="noopener">Lab configs on GitHub →</a></p>
+  </article>
+</body>
+</html>
