@@ -80,15 +80,15 @@ document.addEventListener('pointermove', e => {
 /* ---------- Animated terminal ---------- */
 const lines = [
   ['p', '$ ', 'c', 'whoami'],
-  ['', 'Dinushi Gunawardhana · IT Support | Cloud | Security'],
+  ['', 'Dinushi Gunawardhana · Cloud | DevOps | IT Support'],
   ['p', '$ ', 'c', 'cat skills.txt'],
-  ['', 'linux  wazuh  wireguard  cloudflare  bash  aws'],
-  ['p', '$ ', 'c', 'systemctl status wazuh-agent'],
-  ['k', '● ', '', 'wazuh-agent.service: active (running)'],
-  ['p', '$ ', 'c', './backup-health.sh'],
-  ['', '[OK] 11 TB NAS mounted · last rsync 02:00 · alert sent'],
+  ['', 'linux  bash  git  docker  wireguard  cloudflare'],
+  ['p', '$ ', 'c', 'systemctl status docker'],
+  ['k', '● ', '', 'docker.service: active (running)'],
+  ['p', '$ ', 'c', 'cat learning.txt'],
+  ['', 'az-900  az-104  github-actions  terraform  kubernetes'],
   ['p', '$ ', 'c', 'echo $NEXT_ROLE'],
-  ['k', '', '', 'IT Support / Cloud / SOC Engineer'],
+  ['k', '', '', 'Cloud/DevOps Intern · Junior IT Support'],
 ];
 const term = $('#terminal');
 function render(upTo, partial) {
@@ -260,3 +260,98 @@ pInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') runCmd(sel);
 });
 palette.addEventListener('click', e => { if (e.target === palette) palette.close(); });
+
+/* ---------- Animated cloud network background ----------
+   Nodes drift slowly, link up when close, and data packets travel along the links.
+   Pauses when the tab is hidden; draws one still frame if the visitor prefers reduced motion. */
+(() => {
+  const cv = $('#bg-net');
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const LINK = 150;
+  let w, h, dpr, nodes = [], packets = [], mouse = null, raf;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let colors = [];
+  const readColors = () => { colors = [css('--accent'), css('--accent-2'), css('--accent-3')]; };
+
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(90, Math.round(w * h / 17000));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+      server: Math.random() < .18, c: Math.floor(Math.random() * 3)
+    }));
+    packets = [];
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    const light = document.documentElement.dataset.theme === 'light';
+    const lineRGB = light ? '15,23,42' : '160,190,230';
+    for (const n of nodes) {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+    }
+    // links
+    const links = [];
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          links.push([a, b]);
+          ctx.strokeStyle = `rgba(${lineRGB},${(1 - d / LINK) * (light ? .14 : .24)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      if (mouse) {
+        const a = nodes[i], d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (d < LINK * 1.3) {
+          ctx.strokeStyle = colors[0]; ctx.globalAlpha = (1 - d / (LINK * 1.3)) * .5;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+    // spawn packets on random links
+    if (links.length && packets.length < 26 && Math.random() < .25) {
+      const [a, b] = links[Math.floor(Math.random() * links.length)];
+      packets.push({ a, b, t: 0, s: .008 + Math.random() * .012, c: colors[Math.floor(Math.random() * 3)] });
+    }
+    // packets
+    packets = packets.filter(p => (p.t += p.s) < 1);
+    for (const p of packets) {
+      const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+      ctx.shadowColor = p.c; ctx.shadowBlur = 12; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    // nodes: dots, and small "server" squares
+    for (const n of nodes) {
+      ctx.fillStyle = colors[n.c]; ctx.globalAlpha = light ? .55 : .7;
+      if (n.server) {
+        ctx.strokeStyle = colors[n.c]; ctx.lineWidth = 1.2;
+        ctx.strokeRect(n.x - 4, n.y - 4, 8, 8);
+      } else {
+        ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function loop() { frame(); raf = requestAnimationFrame(loop); }
+  function start() { cancelAnimationFrame(raf); reduceMotion ? frame() : loop(); }
+
+  readColors(); size(); start();
+  addEventListener('resize', () => { size(); start(); });
+  addEventListener('pointermove', e => { mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  addEventListener('pointerleave', () => { mouse = null; });
+  document.addEventListener('visibilitychange', () => document.hidden ? cancelAnimationFrame(raf) : start());
+  new MutationObserver(() => { readColors(); if (reduceMotion) frame(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();

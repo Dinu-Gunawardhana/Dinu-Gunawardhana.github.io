@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dinushi Gunawardhana | IT Support, Cloud &amp; Security Engineer</title>
-  <meta name="description" content="Portfolio of Dinushi Gunawardhana, IT engineer from Sri Lanka focused on IT support, cloud computing and information security. Wazuh SIEM, WireGuard, Linux, automation and AWS." />
+  <title>Dinushi Gunawardhana | Cloud &amp; DevOps · IT Support</title>
+  <meta name="description" content="Portfolio of Dinushi Gunawardhana, Cloud, DevOps and IT support professional from Sri Lanka. Linux, Docker, cloud infrastructure, automation and hands-on IT support experience." />
   <meta name="theme-color" content="#0b0f17" />
   <link rel="canonical" href="https://dinu-gunawardhana.github.io/" />
 
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dinushi Gunawardhana | IT Support, Cloud & Security" />
-  <meta property="og:description" content="IT engineer focused on IT support, cloud computing and information security." />
+  <meta property="og:title" content="Dinushi Gunawardhana | Cloud & DevOps · IT Support" />
+  <meta property="og:description" content="Cloud and DevOps focused, with hands-on IT support experience: Linux, Docker, automation and service desk." />
   <meta property="og:image" content="https://dinu-gunawardhana.github.io/assets/img/og-image.png" />
   <meta property="og:url" content="https://dinu-gunawardhana.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <!-- Structured data: helps Google show your name, role and profiles -->
@@ -30,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Dinushi Gunawardhana",
-    "jobTitle": "IT Support, Cloud & Security Engineer",
+    "jobTitle": "Cloud & DevOps Intern · Junior IT Support Engineer",
     "address": { "@type": "PostalAddress", "addressCountry": "LK" },
     "alumniOf": "Uva Wellassa University of Sri Lanka",
     "url": "https://dinu-gunawardhana.github.io/",
@@ -53,6 +53,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
+  <canvas class="bg-net" id="bg-net" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="noise" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav">
@@ -83,9 +86,9 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
       <div class="hero-text">
-        <p class="status-pill"><span class="dot"></span> Open to IT Support, Cloud &amp; SOC roles</p>
-        <h1>Hi, I'm Dinushi.<br /><span class="gradient-text">I keep systems running<br />and keep them secure.</span></h1>
-        <p class="lead">IT engineer from Sri Lanka focused on <strong>IT support</strong>, <strong>cloud computing</strong> and <strong>information security</strong>. I've built SIEM monitoring with Wazuh, zero-trust remote access with WireGuard and Cloudflare Tunnels, and automated backups for 11&nbsp;TB of storage.</p>
+        <p class="status-pill"><span class="dot"></span> Open to Cloud / DevOps internships &amp; Junior IT Support roles</p>
+        <h1><span class="hello">Hi, I'm Dinushi.</span> <span class="gradient-text">I build, automate and run cloud infrastructure.</span></h1>
+        <p class="lead">IT undergraduate from Sri Lanka specialising in <strong>cloud infrastructure</strong> and <strong>DevOps</strong> practices, backed by six months of hands-on <strong>IT support</strong> experience. Experienced in Linux server administration, Docker container management and cloud infrastructure operations, with a strong focus on <strong>automation</strong> using Bash, cron and rsync. Equally confident resolving hardware, software and network issues through Jira Service Desk and administering Google Workspace, and committed to building reliable, well-documented systems.</p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">View projects</a>
           <a href="assets/Dinushi_Gunawardhana_CV.pdf" class="btn btn-ghost" download>Download CV</a>
@@ -97,19 +100,25 @@
         </ul>
       </div>
 
-      <!-- Animated terminal -->
-      <div class="terminal reveal" aria-label="Terminal introduction">
-        <div class="term-bar"><span></span><span></span><span></span><p>dinushi@soc-lab: ~</p></div>
+      <!-- Hero visual: portrait, floating tech chips and animated terminal -->
+      <div class="hero-visual">
+      <div class="portrait" aria-hidden="true"><img src="assets/img/avatar.png" alt="" width="132" height="132" /></div>
+      <span class="float-chip fc1" aria-hidden="true">Linux</span>
+      <span class="float-chip fc2" aria-hidden="true">Docker</span>
+      <span class="float-chip fc3" aria-hidden="true">Jira Service Desk</span>
+      <div class="terminal" aria-label="Terminal introduction">
+        <div class="term-bar"><span></span><span></span><span></span><p>dinushi@cloud-lab: ~</p></div>
         <pre class="term-body" id="terminal"><noscript>$ whoami
-Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
+Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
+      </div>
       </div>
     </section>
 
     <!-- ============ STATS ============ -->
     <section class="stats reveal" aria-label="Highlights">
-      <div class="stat"><span class="num" data-count="11">0</span><span class="unit">TB</span><p>storage under automated backup</p></div>
-      <div class="stat"><span class="num" data-count="4">0</span><span class="unit">OS</span><p>platforms imaged and supported</p></div>
-      <div class="stat"><span class="num" data-count="9000">0</span><span class="unit">+</span><p>images labelled for AI research</p></div>
+      <div class="stat"><span class="num" data-count="6">0</span><span class="unit">months</span><p>industry internship as an IT Support Engineer</p></div>
+      <div class="stat"><span class="num" data-count="4">0</span><span class="unit"></span><p>infrastructure projects delivered</p></div>
+      <div class="stat"><span class="num" data-count="4">0</span><span class="unit">OS</span><p>platforms installed, imaged and supported</p></div>
       <div class="stat"><span class="num" data-count="5">0</span><span class="unit"></span><p>leadership and volunteer roles</p></div>
     </section>
 
@@ -117,19 +126,20 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
     <section id="about" class="section">
       <div class="section-head reveal">
         <p class="eyebrow">01 / About</p>
-        <h2>Support mindset, security instincts, cloud ambitions.</h2>
+        <h2>Cloud and DevOps focus, built on real IT support.</h2>
       </div>
       <div class="bento">
         <article class="card bento-lg reveal spotlight">
           <img class="avatar" src="assets/img/avatar.png" alt="Portrait of Dinushi Gunawardhana" width="88" height="88" />
           <h3>Who I am</h3>
-          <p>I'm a final-year BSc (Hons) Industrial Information Technology student at Uva Wellassa University (graduating June 2027, CGPA 3.47). I recently completed my internship as an IT Support Engineer at Atlas Labs, Colombo.</p>
-          <p>There I resolved user issues end to end, administered Google Workspace, and built security and infrastructure projects: a Wazuh SIEM, secure remote access, and a Raspberry Pi NAS with monitored backups. Now I'm growing that into cloud engineering and security operations.</p>
+          <p>I'm a BSc (Hons) Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka (CGPA 3.47). I completed a six-month internship as an IT Support Engineer at Atlas Labs, Colombo, from May to November 2026.</p>
+          <p>There I supported Linux servers and Docker updates over SSH, troubleshot Hetzner Cloud infrastructure, resolved user issues through Jira Service Desk and administered Google Workspace. I also built a Linux NAS with automated backups, secure remote access with WireGuard and Cloudflare Tunnels, and centralised endpoint monitoring with Wazuh.</p>
+          <p>I'm now studying for Microsoft Azure AZ-900 and AZ-104 and growing into cloud and DevOps, while staying hands-on with IT support.</p>
         </article>
         <article class="card reveal spotlight">
           <span class="card-icon" aria-hidden="true">🎯</span>
           <h3>Focus areas</h3>
-          <ul class="tag-list"><li>IT Support</li><li>Cloud (AWS)</li><li>Security Operations</li><li>Linux</li><li>Automation</li></ul>
+          <ul class="tag-list"><li>Cloud (Azure)</li><li>DevOps</li><li>Linux</li><li>Automation</li><li>IT Support</li></ul>
         </article>
         <article class="card reveal spotlight">
           <span class="card-icon" aria-hidden="true">📍</span>
@@ -139,7 +149,7 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
         <article class="card reveal spotlight">
           <span class="card-icon" aria-hidden="true">📚</span>
           <h3>Currently learning</h3>
-          <p>AWS Cloud Practitioner, Terraform, and Cisco Introduction to Cybersecurity.</p>
+          <p>Microsoft Azure (AZ-900 and AZ-104), CI/CD with GitHub Actions, Terraform and Kubernetes.</p>
         </article>
         <article class="card reveal spotlight">
           <span class="card-icon" aria-hidden="true">🤝</span>
@@ -153,40 +163,40 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
     <section id="skills" class="section">
       <div class="section-head reveal">
         <p class="eyebrow">02 / Skills</p>
-        <h2>Tools I use to support, secure and automate.</h2>
+        <h2>Tools I use to build, automate and support.</h2>
       </div>
 
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span>Linux</span><span>Windows 11</span><span>Wazuh</span><span>WireGuard</span><span>Cloudflare</span><span>Tailscale</span><span>Grafana</span><span>Prometheus</span><span>Bash</span><span>Git</span><span>AWS</span><span>Terraform</span><span>Jira</span><span>Google Workspace</span><span>containerd</span><span>rsync</span>
-          <span>Linux</span><span>Windows 11</span><span>Wazuh</span><span>WireGuard</span><span>Cloudflare</span><span>Tailscale</span><span>Grafana</span><span>Prometheus</span><span>Bash</span><span>Git</span><span>AWS</span><span>Terraform</span><span>Jira</span><span>Google Workspace</span><span>containerd</span><span>rsync</span>
+          <span>Linux</span><span>Windows 11</span><span>Wazuh</span><span>WireGuard</span><span>Cloudflare</span><span>Tailscale</span><span>Grafana</span><span>Prometheus</span><span>Bash</span><span>Git</span><span>Azure</span><span>Terraform</span><span>Jira</span><span>Google Workspace</span><span>Docker</span><span>rsync</span>
+          <span>Linux</span><span>Windows 11</span><span>Wazuh</span><span>WireGuard</span><span>Cloudflare</span><span>Tailscale</span><span>Grafana</span><span>Prometheus</span><span>Bash</span><span>Git</span><span>Azure</span><span>Terraform</span><span>Jira</span><span>Google Workspace</span><span>Docker</span><span>rsync</span>
         </div>
       </div>
 
       <div class="skills-grid">
         <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">🛠️</span> IT Support &amp; Service Management</h3>
-          <ul><li>Jira Service Desk ticketing</li><li>Google Workspace administration</li><li>Onboarding and offboarding</li><li>AssetTiger inventory</li><li>Hardware repair and upgrades</li><li>Technical documentation</li></ul>
+          <h3><span aria-hidden="true">☁️</span> Cloud &amp; Infrastructure</h3>
+          <ul><li>Hetzner Cloud</li><li>Docker</li><li>Linux NAS, Synology NAS</li><li>Microsoft Azure <em class="muted">(learning)</em></li><li>GitHub Actions <em class="muted">(learning)</em></li><li>Terraform <em class="muted">(learning)</em></li></ul>
         </article>
         <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">🛡️</span> Security &amp; Monitoring</h3>
-          <ul><li>Wazuh SIEM</li><li>ClamAV endpoint scanning</li><li>Alerting and detection testing</li><li>Grafana and Prometheus</li><li>daloRADIUS authentication</li></ul>
+          <h3><span aria-hidden="true">⚙️</span> Automation &amp; Tools</h3>
+          <ul><li>Bash scripting, cron</li><li>rsync, rclone</li><li>Git, Bitbucket</li><li>Webhooks for alerts</li></ul>
+        </article>
+        <article class="card skill-card reveal spotlight">
+          <h3><span aria-hidden="true">💻</span> Operating Systems</h3>
+          <ul><li>Windows 11</li><li>Ubuntu / Linux</li><li>Raspberry Pi OS</li><li>Armbian</li><li>Orange Pi</li><li>OS imaging and troubleshooting</li><li>VirtualBox</li></ul>
         </article>
         <article class="card skill-card reveal spotlight">
           <h3><span aria-hidden="true">🌐</span> Networking &amp; Remote Access</h3>
           <ul><li>TCP/IP, DNS, SSH</li><li>WireGuard VPN</li><li>Cloudflare Tunnels</li><li>Tailscale</li><li>RJ45 crimping and testing</li></ul>
         </article>
         <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">☁️</span> Cloud &amp; Infrastructure</h3>
-          <ul><li>Hetzner Cloud</li><li>containerd</li><li>Linux NAS, Synology NAS</li><li>AWS <em class="muted">(learning)</em></li><li>Terraform <em class="muted">(learning)</em></li></ul>
+          <h3><span aria-hidden="true">🛠️</span> IT Support &amp; Service Management</h3>
+          <ul><li>Jira Service Desk ticketing</li><li>Google Workspace administration</li><li>Onboarding and offboarding</li><li>AssetTiger inventory</li><li>Laptop and hardware checks</li><li>Technical documentation</li></ul>
         </article>
         <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">💻</span> Operating Systems</h3>
-          <ul><li>Windows 11</li><li>Ubuntu / Linux</li><li>Raspberry Pi OS, Armbian</li><li>OS imaging and troubleshooting</li><li>VirtualBox</li></ul>
-        </article>
-        <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">⚙️</span> Automation &amp; Tools</h3>
-          <ul><li>Bash scripting, cron</li><li>rsync, rclone</li><li>Git, Bitbucket</li><li>Webhooks for alerts</li></ul>
+          <h3><span aria-hidden="true">🛡️</span> Monitoring &amp; Security</h3>
+          <ul><li>Wazuh SIEM</li><li>ClamAV endpoint scanning</li><li>Alerting and detection testing</li><li>Grafana and Prometheus</li><li>daloRADIUS authentication</li></ul>
         </article>
       </div>
     </section>
@@ -201,13 +211,14 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
         <li class="reveal">
           <div class="tl-dot"></div>
           <div class="card">
-            <p class="tl-date">May 2026 to Dec 2026</p><!-- TODO: set your real end month -->
+            <p class="tl-date">May 2026 to Nov 2026</p>
             <h3>IT Support Engineer Intern · Atlas Labs, Colombo</h3>
             <ul>
               <li>Resolved hardware, software, Wi-Fi, DNS, storage and boot issues through Jira Service Desk across Windows, Ubuntu and ARM devices.</li>
+              <li>Performed laptop and hardware health checks, and RJ45 Ethernet cable crimping and testing.</li>
               <li>Installed and imaged Windows 11, Ubuntu, Raspberry Pi OS and Armbian devices, and documented standard imaging procedures.</li>
               <li>Administered Google Workspace users, groups, licences and permissions; supported onboarding, offboarding and asset records.</li>
-              <li>Supported remote Linux administration and containerd updates over SSH; documented and troubleshot Hetzner Cloud infrastructure.</li>
+              <li>Supported remote Linux administration and Docker container updates over SSH; documented and troubleshot Hetzner Cloud infrastructure.</li>
               <li>Ran technology onboarding sessions for new employees across departments.</li>
             </ul>
           </div>
@@ -215,16 +226,16 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
         <li class="reveal">
           <div class="tl-dot"></div>
           <div class="card">
-            <p class="tl-date">Aug 2022 to Jun 2027 (expected)</p>
+            <p class="tl-date">Aug 2022 to Present</p>
             <h3>BSc (Hons) Industrial Information Technology · Uva Wellassa University</h3>
-            <p>CGPA 3.47 / 4.00. Final-year research: AI-based tomato ripeness detection, sorting and shelf-life estimation.</p>
+            <p>CGPA 3.47 / 4.00</p>
           </div>
         </li>
         <li class="reveal">
           <div class="tl-dot"></div>
           <div class="card">
             <p class="tl-date">2023</p>
-            <h3>Diploma in English Language and Literature · Aquinas College</h3>
+            <h3>Diploma in English Language and Literature · Aquinas College of Higher Studies</h3>
           </div>
         </li>
       </ol>
@@ -234,7 +245,7 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
     <section id="projects" class="section">
       <div class="section-head reveal">
         <p class="eyebrow">04 / Projects</p>
-        <h2>Things I've built, secured and automated.</h2>
+        <h2>Things I've built, automated and supported.</h2>
       </div>
       <div class="filters" role="toolbar" aria-label="Filter projects">
         <button class="chip active" data-filter="all">All</button>
@@ -243,26 +254,13 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
         <button class="chip" data-filter="networking">Networking</button>
         <button class="chip" data-filter="automation">Automation</button>
         <button class="chip" data-filter="support">IT Support</button>
+        <button class="chip" data-filter="academic">Academic</button>
       </div>
 
       <div class="projects-grid">
-        <article class="card project reveal spotlight" data-tags="security">
-          <div class="project-top"><span class="badge badge-sec">Security</span><span class="project-year">2026</span></div>
-          <h3>Centralised Endpoint Security with Wazuh SIEM</h3>
-          <p>Integrated ClamAV with Wazuh to monitor antivirus logs from Windows and Linux devices in one place, with scheduled scans, alerts and detection testing.</p>
-          <ul class="stack"><li>Wazuh</li><li>ClamAV</li><li>Linux</li><li>Windows</li></ul>
-          <a class="project-link" href="projects/wazuh-siem.html">Read case study →</a>
-        </article>
-        <article class="card project reveal spotlight" data-tags="networking security">
-          <div class="project-top"><span class="badge badge-net">Networking</span><span class="project-year">2026</span></div>
-          <h3>Secure Remote Access &amp; Network Authentication</h3>
-          <p>Set up WireGuard VPN and Cloudflare Tunnels for remote access without exposing ports, and daloRADIUS for centralised network authentication.</p>
-          <ul class="stack"><li>WireGuard</li><li>Cloudflare</li><li>RADIUS</li></ul>
-          <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
-        </article>
-        <article class="card project reveal spotlight" data-tags="automation cloud">
+        <article class="card project featured reveal spotlight" data-tags="automation cloud">
           <div class="project-top"><span class="badge badge-auto">Automation</span><span class="project-year">2026</span></div>
-          <h3>11 TB Linux NAS with Monitored Backups</h3>
+          <h3>Linux NAS with Automated, Monitored Backups</h3>
           <p>Ubuntu Server NAS on a Raspberry Pi with persistent mounts, daily rsync backups and status alerts sent to team chat by webhook.</p>
           <ul class="stack"><li>Ubuntu</li><li>rsync</li><li>cron</li><li>Webhooks</li></ul>
           <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
@@ -274,6 +272,20 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
           <ul class="stack"><li>Bash</li><li>rclone</li><li>cron</li></ul>
           <a class="project-link" href="https://github.com/Dinu-Gunawardhana" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
+        <article class="card project reveal spotlight" data-tags="networking security">
+          <div class="project-top"><span class="badge badge-net">Networking</span><span class="project-year">2026</span></div>
+          <h3>Secure Remote Access &amp; Network Authentication</h3>
+          <p>Set up WireGuard VPN and Cloudflare Tunnels for remote access without exposing ports, and daloRADIUS for centralised network authentication.</p>
+          <ul class="stack"><li>WireGuard</li><li>Cloudflare</li><li>RADIUS</li></ul>
+          <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
+        </article>
+        <article class="card project reveal spotlight" data-tags="cloud automation">
+          <div class="project-top"><span class="badge badge-cloud">Cloud</span><span class="project-year">Planned</span></div>
+          <h3>Containerised App on Azure with CI/CD</h3>
+          <p>A small Docker app deployed to Microsoft Azure through a GitHub Actions pipeline, with Grafana dashboards for monitoring.</p>
+          <ul class="stack"><li>Azure</li><li>Docker</li><li>GitHub Actions</li><li>Grafana</li></ul>
+          <a class="project-link" href="#" aria-disabled="true">Planned project</a>
+        </article>
         <article class="card project reveal spotlight" data-tags="support">
           <div class="project-top"><span class="badge badge-sup">IT Support</span><span class="project-year">2026</span></div>
           <h3>Standardised Device Imaging &amp; Onboarding</h3>
@@ -281,12 +293,19 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
           <ul class="stack"><li>Windows</li><li>Ubuntu</li><li>Google Workspace</li></ul>
           <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
         </article>
-        <article class="card project reveal spotlight" data-tags="cloud security">
-          <div class="project-top"><span class="badge badge-cloud">Cloud</span><span class="project-year">In progress</span></div>
-          <h3>Hardened AWS VPC with Terraform</h3>
-          <p>Infrastructure as Code for a private VPC, SSM-only access, least-privilege security groups and flow logs, scanned with tfsec in CI.</p>
-          <ul class="stack"><li>AWS</li><li>Terraform</li><li>GitHub Actions</li></ul>
-          <a class="project-link" href="#" aria-disabled="true">Building now</a>
+        <article class="card project reveal spotlight" data-tags="security">
+          <div class="project-top"><span class="badge badge-sec">Security</span><span class="project-year">2026</span></div>
+          <h3>Centralised Endpoint Security with Wazuh SIEM</h3>
+          <p>Integrated ClamAV with Wazuh to monitor antivirus logs from Windows and Linux devices in one place, with scheduled scans, alerts and detection testing.</p>
+          <ul class="stack"><li>Wazuh</li><li>ClamAV</li><li>Linux</li><li>Windows</li></ul>
+          <a class="project-link" href="projects/wazuh-siem.html">Read case study →</a>
+        </article>
+        <article class="card project wide reveal spotlight" data-tags="academic">
+          <div class="project-top"><span class="badge badge-acad">Academic</span><span class="project-year">2025 to 2026</span></div>
+          <h3>AI-Based Tomato Ripeness Detection, Sorting &amp; Shelf-Life Estimation</h3>
+          <p>Undergraduate group research at Uva Wellassa University. I helped collect and label the image dataset for a five-class ripeness detection system, led shelf-life estimation and KPI dashboard integration, and supported conveyor prototype testing.</p>
+          <ul class="stack"><li>Computer vision</li><li>Dataset labelling</li><li>KPI dashboard</li><li>Prototype testing</li></ul>
+          <a class="project-link" href="#" aria-disabled="true">Academic research project</a>
         </article>
       </div>
     </section>
@@ -309,10 +328,9 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
         <h2>Learning in public.</h2>
       </div>
       <div class="cert-grid">
-        <article class="card cert reveal"><span class="cert-state progress">In progress</span><h3>Introduction to Cybersecurity</h3><p>Cisco Networking Academy</p></article>
+        <article class="card cert reveal"><span class="cert-state progress">In progress</span><h3>Microsoft Certified: Azure Fundamentals (AZ-900)</h3><p>Microsoft</p></article>
+        <article class="card cert reveal"><span class="cert-state progress">In progress</span><h3>Microsoft Certified: Azure Administrator Associate (AZ-104)</h3><p>Microsoft</p></article>
         <article class="card cert reveal"><span class="cert-state progress">In progress</span><h3>Industrial Networking Essentials</h3><p>Sri Lanka Technological School of Computing</p></article>
-        <article class="card cert reveal"><span class="cert-state planned">Planned · Mar 2027</span><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services</p></article>
-        <article class="card cert reveal"><span class="cert-state planned">Planned · 2027</span><h3>CompTIA Security+</h3><p>CompTIA</p></article>
       </div>
     </section>
 
@@ -322,7 +340,7 @@ Dinushi Gunawardhana: IT Support | Cloud | Security</noscript></pre>
         <div>
           <p class="eyebrow">07 / Contact</p>
           <h2>Let's work together.</h2>
-          <p class="lead">Hiring for IT support, cloud or security? I reply within a day.</p>
+          <p class="lead">Hiring for a Cloud / DevOps internship or a Junior IT Support role? I reply within a day.</p>
           <button class="btn btn-ghost copy-email" data-email="dinugunawardhana11@gmail.com"><span>dinugunawardhana11@gmail.com</span><small>Click to copy</small></button>
         </div>
         <!-- Netlify Forms: works automatically on Netlify. On GitHub Pages, main.js switches it to open your email app. -->
