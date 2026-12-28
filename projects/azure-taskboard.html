@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Azure Task Board with CI/CD and Monitoring | Dinushi Gunawardhana</title>
+  <meta name="description" content="Case study: a Docker app on Azure Container Apps, tested and deployed by GitHub Actions and monitored with Prometheus and Grafana." />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+</head>
+<body>
+  <article class="case">
+    <a class="back" href="../index.html#projects">← Back to projects</a>
+    <p class="eyebrow">Case study · Cloud and DevOps</p>
+    <h1>Azure Task Board with CI/CD and Monitoring</h1>
+    <ul class="meta stack"><li>Azure Container Apps</li><li>Docker</li><li>GitHub Actions</li><li>Terraform</li><li>Prometheus</li><li>Grafana</li><li>Node.js</li><li>2026</li></ul>
+
+    <h2>1. Problem</h2>
+    <p>Deploying an app by hand is slow and easy to get wrong. I wanted every code change to be tested, deployed to Azure and monitored without manual steps.</p>
+
+    <h2>2. Architecture</h2>
+    <figure>
+      <div class="flow">
+        <div class="flow-steps">
+          <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.8-11 6.8"/></svg></span>Push code</button>
+          <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.5"/></svg></span>Test it</button>
+          <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>Build it</button>
+          <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4M21 20V4M3 11h18M3 19h18M7 11V6h5v5M12 19v-5h5v5"/></svg></span>Store it</button>
+          <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.6a4 4 0 0 1-.6 7.9z"/></svg></span>Go live</button>
+          <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l3.4-4.4 3 2.6L19 7.5"/></svg></span>Watch it</button>
+        </div>
+        <div class="flow-stage">
+          <div class="flow-panel">
+            <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><rect class="glass" x="14" y="20" width="142" height="110" rx="12"/><path class="soft" d="M14 42h142"/><circle class="dot" cx="28" cy="31" r="2.5"/><circle class="dot" cx="37" cy="31" r="2.5"/><circle class="dot" cx="46" cy="31" r="2.5"/><path class="draw " style="--d:0.3s" pathLength="1" d="M30 60h56"/><path class="draw c2" style="--d:0.8s" pathLength="1" d="M42 76h74"/><path class="draw " style="--d:1.3s" pathLength="1" d="M42 92h48"/><path class="draw c2" style="--d:1.8s" pathLength="1" d="M30 108h34"/><path class="draw soft" style="--d:2.4s" pathLength="1" d="M166 75h34"/><circle class="glass" cx="224" cy="75" r="23"/><path class="line" d="M224 86V65M215 73.5l9-9 9 9"/><circle class="move light" style="--d:2.5s;--x:-34px" cx="200" cy="75" r="4"/></svg>
+            <div class="flow-text"><small>Step 1 of 6 · Git</small><b>Push code</b><span>I save my new code to the main branch on GitHub. This starts everything.</span></div>
+          </div>
+          <div class="flow-panel">
+            <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><rect class="glass" x="38" y="16" width="184" height="118" rx="12"/><circle class="soft" cx="64" cy="43" r="10"/><path class="draw ok" style="--d:0.6s" pathLength="1" d="M59 43.5l3.6 3.6 6.8-7.4"/><path class="bar" d="M88 43h104"/><circle class="soft" cx="64" cy="75" r="10"/><path class="draw ok" style="--d:1.4s" pathLength="1" d="M59 75.5l3.6 3.6 6.8-7.4"/><path class="bar" d="M88 75h78"/><circle class="soft" cx="64" cy="107" r="10"/><path class="draw ok" style="--d:2.2s" pathLength="1" d="M59 107.5l3.6 3.6 6.8-7.4"/><path class="bar" d="M88 107h92"/></svg>
+            <div class="flow-text"><small>Step 2 of 6 · GitHub Actions</small><b>Test it</b><span>Six tests run by themselves. If one fails, nothing goes live.</span></div>
+          </div>
+          <div class="flow-panel">
+            <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><g class="drop" style="--d:0.3s"><rect class="glass " x="62" y="98" width="136" height="30" rx="7"/><text x="130" y="117.5">Node.js</text></g><g class="drop" style="--d:1.1s"><rect class="glass " x="62" y="62" width="136" height="30" rx="7"/><text x="130" y="81.5">Packages</text></g><g class="drop" style="--d:1.9000000000000001s"><rect class="glass hot" x="62" y="26" width="136" height="30" rx="7"/><text x="130" y="45.5">My app</text></g><path class="draw " style="--d:2.7s" pathLength="1" d="M50 14h160a8 8 0 0 1 8 8v110a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z"/></svg>
+            <div class="flow-text"><small>Step 3 of 6 · Docker</small><b>Build it</b><span>The app and everything it needs are packed into one container.</span></div>
+          </div>
+          <div class="flow-panel">
+            <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><path class="soft" d="M24 112h212M36 112v22M224 112v22"/><rect class="glass dim" x="38" y="66" width="46" height="46" rx="7"/><rect class="glass dim" x="94" y="66" width="46" height="46" rx="7"/><g class="move" style="--d:.5s;--x:80px"><rect class="glass hot" x="150" y="56" width="62" height="56" rx="8"/><path class="line" d="M150 74h62M181 56v18"/><text x="181" y="97">new</text></g><g class="fade" style="--d:2s"><circle class="okfill" cx="212" cy="54" r="11"/><path class="tick" d="M207 54.5l3.6 3.6 6.8-7.4"/></g></svg>
+            <div class="flow-text"><small>Step 4 of 6 · GitHub Container Registry</small><b>Store it</b><span>The finished container is saved online with its own version number.</span></div>
+          </div>
+          <div class="flow-panel">
+            <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><path class="glass" d="M80 128a35 35 0 0 1-5-69.6A52 52 0 0 1 175 67a31 31 0 0 1-3 61z"/><g class="rise" style="--d:.5s"><rect class="glass hot" x="103" y="66" width="48" height="42" rx="7"/><path class="line" d="M103 80h48M127 66v14"/></g><g class="fade" style="--d:2.3s"><rect class="pill" x="176" y="18" width="66" height="28" rx="14"/><circle class="okfill" cx="193" cy="32" r="4.5"/><text x="217" y="36.5">Live</text></g></svg>
+            <div class="flow-text"><small>Step 5 of 6 · Azure Container Apps</small><b>Go live</b><span>Azure runs the new version. A final check makes sure it is really live.</span></div>
+          </div>
+          <div class="flow-panel">
+            <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><rect class="glass" x="26" y="14" width="208" height="122" rx="12"/><path class="soft" d="M46 40h168M46 68h168M46 96h168"/><path class="draw big" style="--d:0.4s" pathLength="1" d="M46 100L74 88 100 94 128 62 154 72 182 46 214 54"/><path class="draw c2" style="--d:1.2s" pathLength="1" d="M46 114L80 110 112 114 146 104 180 108 214 100"/><circle class="fade light" style="--d:2.4s" cx="214" cy="54" r="4.5"/></svg>
+            <div class="flow-text"><small>Step 6 of 6 · Prometheus and Grafana</small><b>Watch it</b><span>Prometheus collects numbers from the app. Grafana turns them into charts.</span></div>
+          </div>
+        </div>
+        <button type="button" class="flow-control">Play</button>
+        <div class="flow-base"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.4 5l-2.8 14"/></svg></span><div class="flow-text"><b>Terraform</b><span>Manages the Azure setup for this project as code:</span></div><ul class="flow-parts"><li>Resource group</li><li>Container Apps environment</li><li>Container app</li></ul></div>
+      </div>
+      <figcaption>From a code change to a monitored app on Azure.</figcaption>
+    </figure>
+
+    <h2>3. What I built</h2>
+    <figure>
+      <img src="../assets/img/azure-taskboard/app.webp" alt="Cloud Task Board app showing environment, version, container and uptime above a list of four tasks" loading="lazy" width="1012" height="803" />
+      <figcaption>The task board running on Azure.</figcaption>
+    </figure>
+    <ul>
+      <li>A small task board app with a REST API, written in Node.js and Express.</li>
+      <li>A Docker image, and a Docker Compose setup that runs the app with its monitoring.</li>
+      <li>A GitHub Actions pipeline that tests, builds and deploys every push to <code>main</code>.</li>
+      <li>A setup script that first created the Azure resources and the GitHub sign-in.</li>
+      <li>Terraform code that now manages the live resource group, environment and container app. It took them over without recreating anything.</li>
+    </ul>
+
+    <h2>4. Security considerations</h2>
+    <ul>
+      <li>GitHub signs in to Azure with OpenID Connect, so no Azure password is stored.</li>
+      <li>The pipeline can only change this project's resource group.</li>
+      <li>The container does not run as the root user.</li>
+      <li>Terraform is set to refuse any change that would delete the live app.</li>
+      <li>Each visitor is limited to 30 changes a minute, and the board to 100 tasks.</li>
+    </ul>
+
+    <h2>5. Testing and evidence</h2>
+    <p>Six automated tests run before each deployment. Afterwards, a smoke test passes only when the live app reports the new version.</p>
+    <figure>
+      <img src="../assets/img/azure-taskboard/pipeline.webp" alt="GitHub Actions run with the Test job and the Build, push and deploy job both successful in 1 minute 43 seconds" loading="lazy" width="860" height="348" />
+      <figcaption>A successful pipeline run, finished in 1 minute 43 seconds.</figcaption>
+    </figure>
+
+    <h2>6. Results</h2>
+    <ul>
+      <li>One <code>git push</code> takes a change from code to the live app.</li>
+      <li>One dashboard shows traffic, response time, errors and memory use.</li>
+    </ul>
+    <figure>
+      <img src="../assets/img/azure-taskboard/grafana.webp" alt="Grafana dashboard with requests, response time, errors, memory, task counts and app status" loading="lazy" width="1440" height="537" />
+      <figcaption>Grafana dashboard for the local and Azure versions of the app.</figcaption>
+    </figure>
+
+    <h2>7. What I'd do next</h2>
+    <ul>
+      <li>Store tasks in a database, because they reset when the app restarts.</li>
+      <li>Add a login, because the board is public.</li>
+    </ul>
+
+    <h2>8. Links</h2>
+    <p><a class="accent" href="https://github.com/Dinu-Gunawardhana/azure-taskboard" target="_blank" rel="noopener">Code on GitHub →</a></p>
+    <p><a class="accent" href="https://github.com/Dinu-Gunawardhana/azure-taskboard/tree/main/infra/terraform" target="_blank" rel="noopener">Terraform code →</a></p>
+  </article>
+  <script src="../assets/js/flow.js"></script>
+</body>
+</html>

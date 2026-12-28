@@ -1,7 +1,7 @@
 # Dinushi Gunawardhana · Portfolio website
 
 A fast, modern portfolio for **IT Support, Cloud Computing and Information Security**.
-Plain HTML, CSS and JavaScript: no frameworks, no build step, so it deploys as-is to **GitHub Pages** and **Netlify** (both free).
+Plain HTML, CSS and JavaScript: no frameworks, no build step, so it deploys as-is to **GitHub Pages** (free).
 
 ---
 
@@ -10,13 +10,14 @@ Plain HTML, CSS and JavaScript: no frameworks, no build step, so it deploys as-i
 ```
 portfolio-site/
 ├── index.html                  ← the main page (edit your text here)
+├── projects/azure-taskboard.html ← Azure Task Board case study, with diagram and screenshots
 ├── projects/wazuh-siem.html    ← case study template (copy for each project)
 ├── assets/
 │   ├── css/style.css           ← all styling; colours are at the top
 │   ├── js/main.js              ← all interactive features
+│   ├── js/flow.js              ← plays the step-by-step project story
 │   └── img/                    ← favicon, avatar placeholder, social preview image
 ├── 404.html                    ← custom "page not found"
-├── netlify.toml                ← Netlify config + security headers
 ├── .github/workflows/pages.yml ← auto-deploy to GitHub Pages
 ├── robots.txt, sitemap.xml     ← SEO
 └── site.webmanifest            ← installable app info
@@ -28,17 +29,16 @@ portfolio-site/
 | --- | --- |
 | Dark / light theme that follows your system setting, with a **circular reveal animation** (View Transitions API) | Sun/moon button, top right |
 | **Command palette** (press `Ctrl + K` or `⌘ + K`) to jump anywhere | "Search" button in the nav |
-| **Animated terminal** hero that types out who you are | Hero, right side |
-| **Bento grid** About section | About |
+| **Interactive terminal**: types itself in once, then visitors can press projects, skills, learning or contact | Intro |
+| **Animated background for each section**: cloud network, circuit tracks or Git branches with slow moving lights (still if the visitor prefers reduced motion) | Whole page |
 | **Scroll-driven animations** (pure CSS `animation-timeline`, with a JS fallback for older browsers) | Cards fade in as you scroll; progress bar at the top |
-| **Spotlight glow** that follows the mouse on cards | All cards |
-| Infinite **tech stack marquee** | Skills |
+| **Control room tiles** with status lights: cyan for tools in use, amber for tools being learned | About, Skills, Certifications |
+| **Pipeline steps**: green for done, violet for in progress, amber for planned | Experience, Projects |
 | **Project filter** chips with animated transitions | Projects |
 | **Live GitHub repos** pulled from the GitHub API | "Latest from my GitHub" |
-| Count-up stats | Under the hero |
-| Contact form via **Netlify Forms** (falls back to your email app on GitHub Pages) + copy-email button | Contact |
+| Count-up stats | About |
+| Contact form that opens the visitor's email app with the message filled in + copy-email button | Contact |
 | SEO: meta tags, Open Graph preview image, JSON-LD structured data, sitemap | `<head>` of `index.html` |
-| **Security headers** (CSP, HSTS, X-Frame-Options and more) | `netlify.toml` |
 | Accessibility: skip link, keyboard focus, `prefers-reduced-motion` support | Throughout |
 
 ---
@@ -50,7 +50,7 @@ portfolio-site/
 3. **Internship dates:** in `index.html`, search for `TODO` and set your real end month.
 4. **Projects:** when you finish a case study, change its card link from `href="#" aria-disabled="true"` to the page, e.g. `href="projects/secure-remote-access.html"`.
 5. **Certifications:** when you pass one, change `<span class="cert-state progress">In progress</span>` to `<span class="cert-state done">Certified · Mar 2027</span>` and add your Credly link.
-6. **Colours (optional):** change `--accent` and `--accent-2` at the top of `assets/css/style.css`.
+6. **Colours (optional):** change `--accent`, `--accent-2` and the two background glows (`--glow-1`, `--glow-2`) at the top of `assets/css/style.css`.
 
 ## Step 2: Preview on your computer
 
@@ -84,33 +84,17 @@ You need [VS Code](https://code.visualstudio.com/) and [Git](https://git-scm.com
 3. Go to the **Actions** tab. The "Deploy to GitHub Pages" workflow runs on every push (re-run it once if it ran before step 2).
 4. After about a minute your site is live at **https://dinu-gunawardhana.github.io/**
 
-## Step 5: Host on Netlify too (free, serverless)
+## Step 5: Optional custom domain
 
-Netlify gives you the working contact form, security headers and preview links for every change.
+Buy a domain like `dinushi.dev` (about USD 10 to 15/year, or free for a year with the [GitHub Student Developer Pack](https://education.github.com/pack)). In the repository, add it under **Settings → Pages → Custom domain** and follow the DNS steps shown there, then update the URLs in `index.html` (`canonical`, `og:url`, `og:image`), `robots.txt` and `sitemap.xml`.
 
-1. Go to [netlify.com](https://www.netlify.com/) → **Sign up with GitHub**.
-2. **Add new site → Import an existing project → GitHub** → pick `Dinu-Gunawardhana.github.io`.
-3. Build settings: leave **Build command empty** and set **Publish directory** to `.` (the `netlify.toml` already says this).
-4. Click **Deploy**. You get a URL like `random-name.netlify.app`.
-5. **Site configuration → Change site name** → e.g. `dinushi-gunawardhana` → your site is `https://dinushi-gunawardhana.netlify.app`.
-6. **Turn on the contact form:** go to **Forms** in the Netlify site menu → **Enable form detection**, then redeploy (Deploys → Trigger deploy). Submissions appear under Forms and can be emailed to you (Forms → Form notifications).
-
-Every `git push` now updates **both** GitHub Pages and Netlify automatically.
-
-> Quick alternative: drag the `portfolio-site` folder onto https://app.netlify.com/drop for an instant deploy (no Git needed, but no auto-updates).
-
-## Step 6: Optional custom domain
-
-Buy a domain like `dinushi.dev` (about USD 10 to 15/year, or free for a year with the [GitHub Student Developer Pack](https://education.github.com/pack)). Point it at **one** host (Netlify is easiest: Domain management → Add a domain), then update the URLs in `index.html` (`canonical`, `og:url`, `og:image`), `robots.txt` and `sitemap.xml`.
-
-## Step 7: Check quality and security
+## Step 6: Check quality and security
 
 - **Lighthouse:** Chrome → right-click → Inspect → **Lighthouse** → Analyze. Aim for 90+ in all four scores.
-- **Security headers:** test your Netlify URL at https://securityheaders.com. With `netlify.toml` you should get an **A**. Screenshot it for a "How this site is secured" blog post.
 - **Social preview:** paste your URL into a LinkedIn post draft to see the preview card.
 - **Mobile:** open the site on your phone and try the menu, theme toggle and form.
 
-## Step 8: Promote it
+## Step 7: Promote it
 
 - Add the URL to your **GitHub profile** (Edit profile → Website) and a **profile README**.
 - Add it to **LinkedIn**: Contact info → Website, and the **Featured** section.
@@ -129,5 +113,4 @@ Buy a domain like `dinushi.dev` (about USD 10 to 15/year, or free for a year wit
 
 ## Notes
 
-- The Netlify contact form only works on Netlify. On GitHub Pages it opens the visitor's email app instead.
-- If you add scripts or fonts from other websites, add their domain to the `Content-Security-Policy` line in `netlify.toml`, or the browser will block them.
+- The contact form opens the visitor's email app with the message filled in; nothing is sent until they press Send there. GitHub Pages can't receive form messages itself.

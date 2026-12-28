@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dinushi Gunawardhana | Cloud &amp; DevOps · IT Support</title>
   <meta name="description" content="Portfolio of Dinushi Gunawardhana, Cloud, DevOps and IT support professional from Sri Lanka. Linux, Docker, cloud infrastructure, automation and hands-on IT support experience." />
-  <meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#0e0d26" />
   <link rel="canonical" href="https://dinu-gunawardhana.github.io/" />
 
   <!-- Open Graph / social preview -->
@@ -46,20 +46,18 @@
       var t = localStorage.getItem('theme') ||
         (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.dataset.theme = t;
+      // Hide the terminal text until main.js types it in
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('will-type');
     })();
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <canvas class="bg-net" id="bg-net" aria-hidden="true"></canvas>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="noise" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav">
-    <a href="#top" class="logo" aria-label="Home"><span class="logo-mark">DG</span><span class="logo-text">dinushi<span class="accent">.dev</span></span></a>
+    <a href="#top" class="logo" aria-label="Home"><span class="logo-mark">DG</span><span class="logo-text">Dinushi <span class="accent">Gunawardhana</span></span></a>
     <nav aria-label="Main">
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
@@ -85,74 +83,109 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <div class="hero-text">
-        <p class="status-pill"><span class="dot"></span> Open to Cloud / DevOps internships &amp; Junior IT Support roles</p>
-        <h1><span class="hello">Hi, I'm Dinushi.</span> <span class="gradient-text">I build, automate and run cloud infrastructure.</span></h1>
-        <p class="lead">IT undergraduate from Sri Lanka specialising in <strong>cloud infrastructure</strong> and <strong>DevOps</strong> practices, backed by six months of hands-on <strong>IT support</strong> experience. Experienced in Linux server administration, Docker container management and cloud infrastructure operations, with a strong focus on <strong>automation</strong> using Bash, cron and rsync. Equally confident resolving hardware, software and network issues through Jira Service Desk and administering Google Workspace, and committed to building reliable, well-documented systems.</p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View projects</a>
-          <a href="assets/Dinushi_Gunawardhana_CV.pdf" class="btn btn-ghost" download>Download CV</a>
-        </div>
+      <!-- Background: office devices connect through the terminal to containers and the cloud (drawn by main.js) -->
+      <svg class="fx" data-fx="network" aria-hidden="true"></svg>
+      <div class="portrait"><img src="assets/img/avatar.png" alt="Portrait of Dinushi Gunawardhana" width="112" height="112" /></div>
+      <h1>Hi, I'm Dinushi.</h1>
+      <p class="lead">IT undergraduate with six months of hands-on <strong>IT support</strong> experience, resolving hardware, software and network issues. I now focus on <strong>cloud</strong> and <strong>DevOps</strong>, using Linux, Docker and Bash automation to build reliable, well-documented systems.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="assets/Dinushi_Gunawardhana_CV.pdf" class="btn btn-ghost" download>Download CV</a>
         <ul class="socials" aria-label="Profiles">
           <li><a href="https://github.com/Dinu-Gunawardhana" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></li>
           <li><a href="https://www.linkedin.com/in/dinushi-gunawardhana-633507288" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V9h3v10zM6.5 7.7a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.9c0-1.2 0-2.7-1.6-2.7S12.5 12.6 12.5 14v5h-3V9h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7V19z"/></svg></a></li>
           <li><a href="#contact" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
         </ul>
       </div>
-
-      <!-- Hero visual: portrait, floating tech chips and animated terminal -->
-      <div class="hero-visual">
-      <div class="portrait" aria-hidden="true"><img src="assets/img/avatar.png" alt="" width="132" height="132" /></div>
-      <span class="float-chip fc1" aria-hidden="true">Linux</span>
-      <span class="float-chip fc2" aria-hidden="true">Docker</span>
-      <span class="float-chip fc3" aria-hidden="true">Jira Service Desk</span>
-      <div class="terminal" aria-label="Terminal introduction">
-        <div class="term-bar"><span></span><span></span><span></span><p>dinushi@cloud-lab: ~</p></div>
-        <pre class="term-body" id="terminal"><noscript>$ whoami
-Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
+      <svg class="fx-strip" data-fx="strip" aria-hidden="true"></svg>
+      <!-- Terminal: types itself in, then the buttons below run a command -->
+      <div class="terminal" role="group" aria-label="Terminal">
+        <div class="term-bar"><span></span><span></span><span></span><button type="button" class="term-clear" data-run="start">clear</button></div>
+        <div class="term-main">
+          <p class="term-cmd">git commit -m</p>
+          <p class="term-out"><span>"IT support</span> <span>+ DevOps</span> <span>+ cloud"</span></p>
+        </div>
+        <!-- All answers share one space, so the box never changes size -->
+        <div class="term-screen">
+          <div class="term-panel active" data-panel="start">
+            <p class="term-cmd">systemctl status docker</p>
+            <p class="term-out"><span class="term-ok">●</span> docker.service: active (running)</p>
+            <p class="term-cmd">cat status.txt</p>
+            <p class="term-out">Open to Cloud / DevOps internships and Junior IT Support roles</p>
+            <p class="term-cmd">echo "Let's work together"</p>
+            <p class="term-out">Let's work together</p>
+          </div>
+          <div class="term-panel" data-panel="projects">
+            <p class="term-cmd">ls projects/</p>
+            <p class="term-out"><a href="projects/azure-taskboard.html">azure-taskboard</a></p>
+            <p class="term-out"><a href="projects/wazuh-siem.html">wazuh-siem</a></p>
+            <p class="term-out"><a href="#projects">linux-nas</a></p>
+            <p class="term-out"><a href="#projects">secure-remote-access</a></p>
+            <p class="term-out"><a href="#projects">device-imaging</a></p>
+          </div>
+          <div class="term-panel" data-panel="skills">
+            <p class="term-cmd">cat skills.txt</p>
+            <p class="term-out">Linux, Bash, Git, Docker, WireGuard</p>
+          </div>
+          <div class="term-panel" data-panel="learning">
+            <p class="term-cmd">cat learning.txt</p>
+            <p class="term-out">AZ-900, AZ-104, Terraform</p>
+          </div>
+          <div class="term-panel" data-panel="contact">
+            <p class="term-cmd">cat contact.txt</p>
+            <p class="term-out"><a href="mailto:dinugunawardhana11@gmail.com">dinugunawardhana11@gmail.com</a></p>
+            <p class="term-out"><a href="https://www.linkedin.com/in/dinushi-gunawardhana-633507288" target="_blank" rel="noopener">LinkedIn</a></p>
+            <p class="term-out"><a href="#contact">Send a message</a></p>
+          </div>
+        </div>
+        <div class="term-keys" role="group" aria-label="Terminal commands">
+          <button type="button" data-run="projects" aria-pressed="false">projects</button>
+          <button type="button" data-run="skills" aria-pressed="false">skills</button>
+          <button type="button" data-run="learning" aria-pressed="false">learning</button>
+          <button type="button" data-run="contact" aria-pressed="false">contact</button>
+        </div>
+        <p class="sr-only" role="status"></p>
       </div>
-      </div>
-    </section>
-
-    <!-- ============ STATS ============ -->
-    <section class="stats reveal" aria-label="Highlights">
-      <div class="stat"><span class="num" data-count="6">0</span><span class="unit">months</span><p>industry internship as an IT Support Engineer</p></div>
-      <div class="stat"><span class="num" data-count="4">0</span><span class="unit"></span><p>infrastructure projects delivered</p></div>
-      <div class="stat"><span class="num" data-count="4">0</span><span class="unit">OS</span><p>platforms installed, imaged and supported</p></div>
-      <div class="stat"><span class="num" data-count="5">0</span><span class="unit"></span><p>leadership and volunteer roles</p></div>
     </section>
 
     <!-- ============ ABOUT (bento) ============ -->
     <section id="about" class="section">
+      <svg class="fx" data-fx="circuit" aria-hidden="true"></svg>
       <div class="section-head reveal">
-        <p class="eyebrow">01 / About</p>
-        <h2>Cloud and DevOps focus, built on real IT support.</h2>
+        <div>
+          <h2>About me</h2>
+          <p class="section-sub">Cloud and DevOps focus, built on real IT support.</p>
+        </div>
+        <svg class="motif" data-fx="devices" aria-hidden="true"></svg>
+      </div>
+      <div class="stats reveal" role="group" aria-label="Highlights">
+      <div class="stat"><span class="num" data-count="6">0</span><span class="unit">months</span><p>industry internship as an IT Support Engineer</p></div>
+      <div class="stat"><span class="num" data-count="5">0</span><span class="unit"></span><p>infrastructure projects delivered</p></div>
+      <div class="stat"><span class="num" data-count="4">0</span><span class="unit">OS</span><p>platforms installed, imaged and supported</p></div>
+      <div class="stat"><span class="num" data-count="5">0</span><span class="unit"></span><p>leadership and volunteer roles</p></div>
       </div>
       <div class="bento">
-        <article class="card bento-lg reveal spotlight">
-          <img class="avatar" src="assets/img/avatar.png" alt="Portrait of Dinushi Gunawardhana" width="88" height="88" />
+        <article class="card who reveal">
           <h3>Who I am</h3>
-          <p>I'm a BSc (Hons) Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka (CGPA 3.47). I completed a six-month internship as an IT Support Engineer at Atlas Labs, Colombo, from May to November 2026.</p>
-          <p>There I supported Linux servers and Docker updates over SSH, troubleshot Hetzner Cloud infrastructure, resolved user issues through Jira Service Desk and administered Google Workspace. I also built a Linux NAS with automated backups, secure remote access with WireGuard and Cloudflare Tunnels, and centralised endpoint monitoring with Wazuh.</p>
-          <p>I'm now studying for Microsoft Azure AZ-900 and AZ-104 and growing into cloud and DevOps, while staying hands-on with IT support.</p>
+          <div>
+            <p>I'm a BSc (Hons) Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka (CGPA 3.47). I completed a six-month internship as an IT Support Engineer at Atlas Labs, Colombo, from May to November 2026.</p>
+            <p>There I supported Linux servers and Docker updates over SSH, troubleshot Hetzner Cloud infrastructure, resolved user issues through Jira Service Desk and administered Google Workspace. I also built a Linux NAS with automated backups, secure remote access with WireGuard and Cloudflare Tunnels, and centralised endpoint monitoring with Wazuh.</p>
+            <p>I'm now studying for Microsoft Azure AZ-900 and AZ-104 and growing into cloud and DevOps, while staying hands-on with IT support.</p>
+          </div>
         </article>
-        <article class="card reveal spotlight">
-          <span class="card-icon" aria-hidden="true">🎯</span>
+        <article class="card reveal">
           <h3>Focus areas</h3>
           <ul class="tag-list"><li>Cloud (Azure)</li><li>DevOps</li><li>Linux</li><li>Automation</li><li>IT Support</li></ul>
         </article>
-        <article class="card reveal spotlight">
-          <span class="card-icon" aria-hidden="true">📍</span>
+        <article class="card reveal">
           <h3>Based in</h3>
           <p>Sri Lanka. Open to on-site, hybrid and remote roles.</p>
         </article>
-        <article class="card reveal spotlight">
-          <span class="card-icon" aria-hidden="true">📚</span>
+        <article class="card reveal">
           <h3>Currently learning</h3>
           <p>Microsoft Azure (AZ-900 and AZ-104), CI/CD with GitHub Actions, Terraform and Kubernetes.</p>
         </article>
-        <article class="card reveal spotlight">
-          <span class="card-icon" aria-hidden="true">🤝</span>
+        <article class="card reveal">
           <h3>Beyond tech</h3>
           <p>Secretary at IEEE SIGHT Future of Hope, former event lead at Women in FOSS, and IEEE WIE, AIESEC and Rotaract volunteer.</p>
         </article>
@@ -161,41 +194,39 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
 
     <!-- ============ SKILLS ============ -->
     <section id="skills" class="section">
+      <svg class="fx" data-fx="circuit" aria-hidden="true"></svg>
       <div class="section-head reveal">
-        <p class="eyebrow">02 / Skills</p>
-        <h2>Tools I use to build, automate and support.</h2>
-      </div>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>Linux</span><span>Windows 11</span><span>Wazuh</span><span>WireGuard</span><span>Cloudflare</span><span>Tailscale</span><span>Grafana</span><span>Prometheus</span><span>Bash</span><span>Git</span><span>Azure</span><span>Terraform</span><span>Jira</span><span>Google Workspace</span><span>Docker</span><span>rsync</span>
-          <span>Linux</span><span>Windows 11</span><span>Wazuh</span><span>WireGuard</span><span>Cloudflare</span><span>Tailscale</span><span>Grafana</span><span>Prometheus</span><span>Bash</span><span>Git</span><span>Azure</span><span>Terraform</span><span>Jira</span><span>Google Workspace</span><span>Docker</span><span>rsync</span>
+        <div>
+          <h2>Skills</h2>
+          <p class="section-sub">Tools I use to build, automate and support.</p>
         </div>
+        <svg class="motif" data-fx="chip" aria-hidden="true"></svg>
       </div>
 
       <div class="skills-grid">
-        <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">☁️</span> Cloud &amp; Infrastructure</h3>
-          <ul><li>Hetzner Cloud</li><li>Docker</li><li>Linux NAS, Synology NAS</li><li>Microsoft Azure <em class="muted">(learning)</em></li><li>GitHub Actions <em class="muted">(learning)</em></li><li>Terraform <em class="muted">(learning)</em></li></ul>
+        <article class="card skill-card reveal">
+          <h3>Cloud &amp; Infrastructure</h3>
+          <ul><li>Hetzner Cloud</li><li>Docker</li><li>Linux NAS, Synology NAS</li><li class="learning">Microsoft Azure <em class="muted">(learning)</em></li><li class="learning">GitHub Actions <em class="muted">(learning)</em></li><li class="learning">Terraform <em class="muted">(learning)</em></li></ul>
         </article>
-        <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">⚙️</span> Automation &amp; Tools</h3>
+        <article class="card skill-card reveal">
+          <h3>Automation &amp; Tools</h3>
           <ul><li>Bash scripting, cron</li><li>rsync, rclone</li><li>Git, Bitbucket</li><li>Webhooks for alerts</li></ul>
         </article>
-        <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">💻</span> Operating Systems</h3>
+        <article class="card skill-card reveal">
+          <h3>Operating Systems</h3>
           <ul><li>Windows 11</li><li>Ubuntu / Linux</li><li>Raspberry Pi OS</li><li>Armbian</li><li>Orange Pi</li><li>OS imaging and troubleshooting</li><li>VirtualBox</li></ul>
         </article>
-        <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">🌐</span> Networking &amp; Remote Access</h3>
+        <article class="card skill-card reveal">
+          <h3>Networking &amp; Remote Access</h3>
           <ul><li>TCP/IP, DNS, SSH</li><li>WireGuard VPN</li><li>Cloudflare Tunnels</li><li>Tailscale</li><li>RJ45 crimping and testing</li></ul>
         </article>
-        <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">🛠️</span> IT Support &amp; Service Management</h3>
+        <article class="card skill-card reveal">
+          <h3>IT Support &amp; Service Management</h3>
           <ul><li>Jira Service Desk ticketing</li><li>Google Workspace administration</li><li>Onboarding and offboarding</li><li>AssetTiger inventory</li><li>Laptop and hardware checks</li><li>Technical documentation</li></ul>
         </article>
-        <article class="card skill-card reveal spotlight">
-          <h3><span aria-hidden="true">🛡️</span> Monitoring &amp; Security</h3>
+        <article class="card skill-card reveal">
+          <h3>Monitoring &amp; Security</h3>
+          <svg class="wave" data-fx="wave" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true"></svg>
           <ul><li>Wazuh SIEM</li><li>ClamAV endpoint scanning</li><li>Alerting and detection testing</li><li>Grafana and Prometheus</li><li>daloRADIUS authentication</li></ul>
         </article>
       </div>
@@ -203,14 +234,17 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
 
     <!-- ============ EXPERIENCE ============ -->
     <section id="experience" class="section">
+      <svg class="fx" data-fx="branches" aria-hidden="true"></svg>
       <div class="section-head reveal">
-        <p class="eyebrow">03 / Experience</p>
-        <h2>Where I've worked and studied.</h2>
+        <div>
+          <h2>Experience</h2>
+          <p class="section-sub">Where I've worked and studied.</p>
+        </div>
+        <svg class="motif" data-fx="merge" aria-hidden="true"></svg>
       </div>
-      <ol class="timeline">
-        <li class="reveal">
-          <div class="tl-dot"></div>
-          <div class="card">
+      <ol class="steps">
+        <li class="step done">
+          <div>
             <p class="tl-date">May 2026 to Nov 2026</p>
             <h3>IT Support Engineer Intern · Atlas Labs, Colombo</h3>
             <ul>
@@ -223,17 +257,15 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
             </ul>
           </div>
         </li>
-        <li class="reveal">
-          <div class="tl-dot"></div>
-          <div class="card">
+        <li class="step doing">
+          <div>
             <p class="tl-date">Aug 2022 to Present</p>
             <h3>BSc (Hons) Industrial Information Technology · Uva Wellassa University</h3>
             <p>CGPA 3.47 / 4.00</p>
           </div>
         </li>
-        <li class="reveal">
-          <div class="tl-dot"></div>
-          <div class="card">
+        <li class="step done">
+          <div>
             <p class="tl-date">2023</p>
             <h3>Diploma in English Language and Literature · Aquinas College of Higher Studies</h3>
           </div>
@@ -243,9 +275,13 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
 
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section">
+      <svg class="fx" data-fx="branches" aria-hidden="true"></svg>
       <div class="section-head reveal">
-        <p class="eyebrow">04 / Projects</p>
-        <h2>Things I've built, automated and supported.</h2>
+        <div>
+          <h2>Projects</h2>
+          <p class="section-sub">Things I've built, automated and supported.</p>
+        </div>
+        <svg class="motif" data-fx="pipeline" aria-hidden="true"></svg>
       </div>
       <div class="filters" role="toolbar" aria-label="Filter projects">
         <button class="chip active" data-filter="all">All</button>
@@ -256,51 +292,91 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
         <button class="chip" data-filter="support">IT Support</button>
         <button class="chip" data-filter="academic">Academic</button>
       </div>
-
-      <div class="projects-grid">
-        <article class="card project featured reveal spotlight" data-tags="automation cloud">
+      <div class="steps">
+        <article class="project step done" data-tags="cloud automation">
+          <div class="project-top"><span class="badge badge-cloud">Cloud</span><span class="project-year">2026</span></div>
+          <h3>Azure Task Board with CI/CD and Monitoring</h3>
+          <p>A Node.js task board running in Docker on Azure Container Apps. GitHub Actions tests and deploys every change, and Prometheus and Grafana monitor the app.</p>
+          <ul class="stack"><li>Azure</li><li>Docker</li><li>GitHub Actions</li><li>Terraform</li><li>Node.js</li><li>Prometheus</li><li>Grafana</li></ul>
+          <div class="flow">
+            <div class="flow-steps">
+              <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.8-11 6.8"/></svg></span>Push code</button>
+              <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.5"/></svg></span>Test it</button>
+              <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>Build it</button>
+              <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4M21 20V4M3 11h18M3 19h18M7 11V6h5v5M12 19v-5h5v5"/></svg></span>Store it</button>
+              <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.6a4 4 0 0 1-.6 7.9z"/></svg></span>Go live</button>
+              <button type="button" class="flow-btn"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l3.4-4.4 3 2.6L19 7.5"/></svg></span>Watch it</button>
+            </div>
+            <div class="flow-stage">
+              <div class="flow-panel">
+                <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><rect class="glass" x="14" y="20" width="142" height="110" rx="12"/><path class="soft" d="M14 42h142"/><circle class="dot" cx="28" cy="31" r="2.5"/><circle class="dot" cx="37" cy="31" r="2.5"/><circle class="dot" cx="46" cy="31" r="2.5"/><path class="draw " style="--d:0.3s" pathLength="1" d="M30 60h56"/><path class="draw c2" style="--d:0.8s" pathLength="1" d="M42 76h74"/><path class="draw " style="--d:1.3s" pathLength="1" d="M42 92h48"/><path class="draw c2" style="--d:1.8s" pathLength="1" d="M30 108h34"/><path class="draw soft" style="--d:2.4s" pathLength="1" d="M166 75h34"/><circle class="glass" cx="224" cy="75" r="23"/><path class="line" d="M224 86V65M215 73.5l9-9 9 9"/><circle class="move light" style="--d:2.5s;--x:-34px" cx="200" cy="75" r="4"/></svg>
+                <div class="flow-text"><small>Step 1 of 6 · Git</small><b>Push code</b><span>I save my new code to the main branch on GitHub. This starts everything.</span></div>
+              </div>
+              <div class="flow-panel">
+                <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><rect class="glass" x="38" y="16" width="184" height="118" rx="12"/><circle class="soft" cx="64" cy="43" r="10"/><path class="draw ok" style="--d:0.6s" pathLength="1" d="M59 43.5l3.6 3.6 6.8-7.4"/><path class="bar" d="M88 43h104"/><circle class="soft" cx="64" cy="75" r="10"/><path class="draw ok" style="--d:1.4s" pathLength="1" d="M59 75.5l3.6 3.6 6.8-7.4"/><path class="bar" d="M88 75h78"/><circle class="soft" cx="64" cy="107" r="10"/><path class="draw ok" style="--d:2.2s" pathLength="1" d="M59 107.5l3.6 3.6 6.8-7.4"/><path class="bar" d="M88 107h92"/></svg>
+                <div class="flow-text"><small>Step 2 of 6 · GitHub Actions</small><b>Test it</b><span>Six tests run by themselves. If one fails, nothing goes live.</span></div>
+              </div>
+              <div class="flow-panel">
+                <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><g class="drop" style="--d:0.3s"><rect class="glass " x="62" y="98" width="136" height="30" rx="7"/><text x="130" y="117.5">Node.js</text></g><g class="drop" style="--d:1.1s"><rect class="glass " x="62" y="62" width="136" height="30" rx="7"/><text x="130" y="81.5">Packages</text></g><g class="drop" style="--d:1.9000000000000001s"><rect class="glass hot" x="62" y="26" width="136" height="30" rx="7"/><text x="130" y="45.5">My app</text></g><path class="draw " style="--d:2.7s" pathLength="1" d="M50 14h160a8 8 0 0 1 8 8v110a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z"/></svg>
+                <div class="flow-text"><small>Step 3 of 6 · Docker</small><b>Build it</b><span>The app and everything it needs are packed into one container.</span></div>
+              </div>
+              <div class="flow-panel">
+                <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><path class="soft" d="M24 112h212M36 112v22M224 112v22"/><rect class="glass dim" x="38" y="66" width="46" height="46" rx="7"/><rect class="glass dim" x="94" y="66" width="46" height="46" rx="7"/><g class="move" style="--d:.5s;--x:80px"><rect class="glass hot" x="150" y="56" width="62" height="56" rx="8"/><path class="line" d="M150 74h62M181 56v18"/><text x="181" y="97">new</text></g><g class="fade" style="--d:2s"><circle class="okfill" cx="212" cy="54" r="11"/><path class="tick" d="M207 54.5l3.6 3.6 6.8-7.4"/></g></svg>
+                <div class="flow-text"><small>Step 4 of 6 · GitHub Container Registry</small><b>Store it</b><span>The finished container is saved online with its own version number.</span></div>
+              </div>
+              <div class="flow-panel">
+                <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><path class="glass" d="M80 128a35 35 0 0 1-5-69.6A52 52 0 0 1 175 67a31 31 0 0 1-3 61z"/><g class="rise" style="--d:.5s"><rect class="glass hot" x="103" y="66" width="48" height="42" rx="7"/><path class="line" d="M103 80h48M127 66v14"/></g><g class="fade" style="--d:2.3s"><rect class="pill" x="176" y="18" width="66" height="28" rx="14"/><circle class="okfill" cx="193" cy="32" r="4.5"/><text x="217" y="36.5">Live</text></g></svg>
+                <div class="flow-text"><small>Step 5 of 6 · Azure Container Apps</small><b>Go live</b><span>Azure runs the new version. A final check makes sure it is really live.</span></div>
+              </div>
+              <div class="flow-panel">
+                <svg class="flow-scene" viewBox="0 0 260 150" aria-hidden="true"><rect class="glass" x="26" y="14" width="208" height="122" rx="12"/><path class="soft" d="M46 40h168M46 68h168M46 96h168"/><path class="draw big" style="--d:0.4s" pathLength="1" d="M46 100L74 88 100 94 128 62 154 72 182 46 214 54"/><path class="draw c2" style="--d:1.2s" pathLength="1" d="M46 114L80 110 112 114 146 104 180 108 214 100"/><circle class="fade light" style="--d:2.4s" cx="214" cy="54" r="4.5"/></svg>
+                <div class="flow-text"><small>Step 6 of 6 · Prometheus and Grafana</small><b>Watch it</b><span>Prometheus collects numbers from the app. Grafana turns them into charts.</span></div>
+              </div>
+            </div>
+            <button type="button" class="flow-control">Play</button>
+            <div class="flow-base"><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.4 5l-2.8 14"/></svg></span><div class="flow-text"><b>Terraform</b><span>Manages the Azure setup for this project as code:</span></div><ul class="flow-parts"><li>Resource group</li><li>Container Apps environment</li><li>Container app</li></ul></div>
+          </div>
+          <div class="project-links">
+            <a class="project-link" href="projects/azure-taskboard.html">Read case study →</a>
+            <a class="project-link" href="https://github.com/Dinu-Gunawardhana/azure-taskboard" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="project step done" data-tags="automation cloud">
           <div class="project-top"><span class="badge badge-auto">Automation</span><span class="project-year">2026</span></div>
           <h3>Linux NAS with Automated, Monitored Backups</h3>
           <p>Ubuntu Server NAS on a Raspberry Pi with persistent mounts, daily rsync backups and status alerts sent to team chat by webhook.</p>
           <ul class="stack"><li>Ubuntu</li><li>rsync</li><li>cron</li><li>Webhooks</li></ul>
           <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
         </article>
-        <article class="card project reveal spotlight" data-tags="automation support">
+        <article class="project step done" data-tags="automation support">
           <div class="project-top"><span class="badge badge-auto">Automation</span><span class="project-year">2026</span></div>
           <h3>IT Operations Automation</h3>
           <p>Bash scripts for Wi-Fi password rotation and storage and backup health checks, plus file sync automated with rclone.</p>
           <ul class="stack"><li>Bash</li><li>rclone</li><li>cron</li></ul>
           <a class="project-link" href="https://github.com/Dinu-Gunawardhana" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
-        <article class="card project reveal spotlight" data-tags="networking security">
+        <article class="project step done" data-tags="networking security">
           <div class="project-top"><span class="badge badge-net">Networking</span><span class="project-year">2026</span></div>
           <h3>Secure Remote Access &amp; Network Authentication</h3>
           <p>Set up WireGuard VPN and Cloudflare Tunnels for remote access without exposing ports, and daloRADIUS for centralised network authentication.</p>
           <ul class="stack"><li>WireGuard</li><li>Cloudflare</li><li>RADIUS</li></ul>
           <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
         </article>
-        <article class="card project reveal spotlight" data-tags="cloud automation">
-          <div class="project-top"><span class="badge badge-cloud">Cloud</span><span class="project-year">Planned</span></div>
-          <h3>Containerised App on Azure with CI/CD</h3>
-          <p>A small Docker app deployed to Microsoft Azure through a GitHub Actions pipeline, with Grafana dashboards for monitoring.</p>
-          <ul class="stack"><li>Azure</li><li>Docker</li><li>GitHub Actions</li><li>Grafana</li></ul>
-          <a class="project-link" href="#" aria-disabled="true">Planned project</a>
-        </article>
-        <article class="card project reveal spotlight" data-tags="support">
+        <article class="project step done" data-tags="support">
           <div class="project-top"><span class="badge badge-sup">IT Support</span><span class="project-year">2026</span></div>
           <h3>Standardised Device Imaging &amp; Onboarding</h3>
           <p>Documented imaging for Windows 11, Ubuntu and ARM devices, and a secure onboarding and offboarding checklist for Google Workspace accounts.</p>
           <ul class="stack"><li>Windows</li><li>Ubuntu</li><li>Google Workspace</li></ul>
           <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
         </article>
-        <article class="card project reveal spotlight" data-tags="security">
+        <article class="project step done" data-tags="security">
           <div class="project-top"><span class="badge badge-sec">Security</span><span class="project-year">2026</span></div>
           <h3>Centralised Endpoint Security with Wazuh SIEM</h3>
           <p>Integrated ClamAV with Wazuh to monitor antivirus logs from Windows and Linux devices in one place, with scheduled scans, alerts and detection testing.</p>
           <ul class="stack"><li>Wazuh</li><li>ClamAV</li><li>Linux</li><li>Windows</li></ul>
           <a class="project-link" href="projects/wazuh-siem.html">Read case study →</a>
         </article>
-        <article class="card project wide reveal spotlight" data-tags="academic">
+        <article class="project step done" data-tags="academic">
           <div class="project-top"><span class="badge badge-acad">Academic</span><span class="project-year">2025 to 2026</span></div>
           <h3>AI-Based Tomato Ripeness Detection, Sorting &amp; Shelf-Life Estimation</h3>
           <p>Undergraduate group research at Uva Wellassa University. I helped collect and label the image dataset for a five-class ripeness detection system, led shelf-life estimation and KPI dashboard integration, and supported conveyor prototype testing.</p>
@@ -312,9 +388,13 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
 
     <!-- ============ GITHUB (live) ============ -->
     <section class="section" aria-labelledby="gh-title">
+      <svg class="fx" data-fx="branches" aria-hidden="true"></svg>
       <div class="section-head reveal">
-        <p class="eyebrow">05 / Open source</p>
-        <h2 id="gh-title">Latest from my GitHub.</h2>
+        <div>
+          <h2 id="gh-title">GitHub</h2>
+          <p class="section-sub">My latest repositories.</p>
+        </div>
+        <svg class="motif" data-fx="merge" aria-hidden="true"></svg>
       </div>
       <div class="repo-grid" id="repo-grid">
         <p class="muted">Loading repositories…</p>
@@ -323,30 +403,33 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
 
     <!-- ============ CERTIFICATIONS ============ -->
     <section id="certs" class="section">
+      <svg class="fx" data-fx="circuit" aria-hidden="true"></svg>
       <div class="section-head reveal">
-        <p class="eyebrow">06 / Certifications</p>
-        <h2>Learning in public.</h2>
+        <div>
+          <h2>Certifications</h2>
+          <p class="section-sub">Completed and in progress.</p>
+        </div>
+        <svg class="motif" data-fx="chip" aria-hidden="true"></svg>
       </div>
       <div class="cert-grid">
+        <article class="card cert reveal"><span class="cert-state done">Completed</span><h3>Industrial Networking Essentials</h3><p>Sri Lanka Technological School of Computing</p></article>
         <article class="card cert reveal"><span class="cert-state progress">In progress</span><h3>Microsoft Certified: Azure Fundamentals (AZ-900)</h3><p>Microsoft</p></article>
         <article class="card cert reveal"><span class="cert-state progress">In progress</span><h3>Microsoft Certified: Azure Administrator Associate (AZ-104)</h3><p>Microsoft</p></article>
-        <article class="card cert reveal"><span class="cert-state progress">In progress</span><h3>Industrial Networking Essentials</h3><p>Sri Lanka Technological School of Computing</p></article>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section contact">
-      <div class="card contact-card reveal">
-        <div>
-          <p class="eyebrow">07 / Contact</p>
-          <h2>Let's work together.</h2>
-          <p class="lead">Hiring for a Cloud / DevOps internship or a Junior IT Support role? I reply within a day.</p>
+      <svg class="fx" data-fx="cloud" aria-hidden="true"></svg>
+      <div class="contact-card">
+        <div class="contact-intro">
+          <h2>Contact</h2>
+          <p class="lead">Let's work together. Hiring for a Cloud / DevOps internship or a Junior IT Support role? I reply within a day.</p>
           <button class="btn btn-ghost copy-email" data-email="dinugunawardhana11@gmail.com"><span>dinugunawardhana11@gmail.com</span><small>Click to copy</small></button>
         </div>
-        <!-- Netlify Forms: works automatically on Netlify. On GitHub Pages, main.js switches it to open your email app. -->
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form" id="contact-form">
-          <input type="hidden" name="form-name" value="contact" />
-          <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <!-- main.js opens the visitor's email app with the message filled in. -->
+        <svg class="fx-strip" data-fx="mail" aria-hidden="true"></svg>
+        <form class="contact-form" id="contact-form">
           <label>Name<input type="text" name="name" required autocomplete="name" /></label>
           <label>Email<input type="email" name="email" required autocomplete="email" /></label>
           <label>Message<textarea name="message" rows="4" required></textarea></label>
@@ -358,7 +441,7 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Dinushi Gunawardhana · Built with HTML, CSS and JavaScript · Hosted on GitHub Pages and Netlify</p>
+    <p>© <span id="year"></span> Dinushi Gunawardhana · Built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
     <a href="#top">Back to top ↑</a>
   </footer>
 
@@ -369,6 +452,7 @@ Dinushi Gunawardhana: Cloud | DevOps | IT Support</noscript></pre>
     <p class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
   </dialog>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/flow.js" defer></script>
+  <script src="assets/js/main.js" defer onerror="document.documentElement.classList.remove('will-type')"></script>
 </body>
 </html>
