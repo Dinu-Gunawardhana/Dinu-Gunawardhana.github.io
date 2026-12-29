@@ -209,9 +209,21 @@ if (!CSS.supports('animation-timeline: view()')) {
     return moves;
   };
   const FX = {
-    network: network('.terminal'),
+    // The photo sends lights to the terminal, and the terminal to the cloud at the edge of the page
+    hero(svg) {
+      const b = svg.getBoundingClientRect(), o = $('.orbit').getBoundingClientRect(), t = $('.terminal').getBoundingClientRect();
+      const x0 = o.right - b.left + 8, y0 = o.top - b.top + o.height / 2, x1 = t.left - b.left, x2 = t.right - b.left, top = t.top - b.top, room = b.width - x2;
+      const moves = [.12, .3].map((f, i) => {
+        const y = top + t.height * f, m = (x0 + x1) / 2;
+        return light(svg, line(svg, `M${x0} ${y0} C${m} ${y0} ${m} ${y} ${x1} ${y}`), 34, i * .5);
+      });
+      if (room < 100) return moves;
+      const cx = x2 + room * .58, cy = top + t.height / 2;
+      [.2, .5, .8].forEach((f, i) => moves.push(light(svg, line(svg, `M${x2} ${top + t.height * f} C${x2 + room * .3} ${top + t.height * f} ${x2 + room * .25} ${cy} ${cx} ${cy}`), 28, i * .33)));
+      icon(svg, 'cloud', cx, cy, 44);
+      return moves;
+    },
     cloud: network('.contact-form'),
-    strip: row(['laptop', 'box', 'cloud']),
     mail: row(['laptop', 'cloud', 'mail']),
     devices: row(['laptop', 'wifi', 'server']),
     pipeline: row(['code', 'box', 'check', 'cloud']),
@@ -268,17 +280,6 @@ if (!CSS.supports('animation-timeline: view()')) {
         }
       });
       return moves;
-    },
-    wave(svg) {
-      for (const y of [16, 32, 48]) el(svg, 'path', { d: `M0 ${y}H360` });
-      return [['w1', 0], ['w2', 2.4]].map(([c, o]) => {
-        const w = el(svg, 'path', { class: c });
-        return t => {
-          let d = '';
-          for (let x = 0; x <= 360; x += 8) d += (x ? 'L' : 'M') + x + ' ' + (30 + o * 2 + Math.sin(x / 38 + t * .35 + o) * 11 + Math.sin(x / 17 - t * .22 + o * 2) * 5).toFixed(1);
-          w.setAttribute('d', d);
-        };
-      });
     }
   };
   const drawings = $$('[data-fx]').map(svg => ({ svg, moves: [], seen: false }));
@@ -389,7 +390,7 @@ const commands = [
   { label: 'Go to Skills', hint: 'section', run: () => go('#skills') },
   { label: 'Go to Experience', hint: 'section', run: () => go('#experience') },
   { label: 'Go to Projects', hint: 'section', run: () => go('#projects') },
-  { label: 'Go to Certifications', hint: 'section', run: () => go('#certs') },
+  { label: 'Go to Education', hint: 'section', run: () => go('#education') },
   { label: 'Contact me', hint: 'section', run: () => go('#contact') },
   { label: 'Azure Task Board case study', hint: 'project', run: () => (location.href = 'projects/azure-taskboard.html') },
   { label: 'Linux NAS case study', hint: 'project', run: () => (location.href = 'projects/linux-nas-backup.html') },
