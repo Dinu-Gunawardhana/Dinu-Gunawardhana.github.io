@@ -250,12 +250,12 @@ h2 { font-size: clamp(2.2rem, 4vw, 3.1rem); font-weight: 600; line-height: 1.2; 
 .motif { width: 100%; height: 110px; }
 
 /* ============ GLASS: shared by every card, the terminal and the form ============ */
-.card, .stats, .way li, .fact, .job, .project, .terminal, .contact-form {
+.card, .profile, .job, .project, .terminal, .contact-form {
   box-shadow: var(--shadow);
 }
 /* Solid cards for people who ask their device for less transparency */
 @media (prefers-reduced-transparency: reduce) {
-  .card, .stats, .way li, .fact, .job, .project, .terminal, .contact-form, .nav { background: var(--bg-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .card, .profile, .job, .project, .terminal, .contact-form, .nav { background: var(--bg-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
 /* ============ TEXT COLOURS: h1 and h2 are topics, h3 and h4 are subtopics, .when is dates and states ============ */
@@ -271,7 +271,18 @@ a.card:hover { border-color: var(--accent); }
 .card p:last-child { margin-bottom: 0; }
 
 /* ============ ABOUT ============ */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 72px; border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); }
+/* One panel: a short description, quick facts beside it, numbers below */
+.profile { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border: 1px solid var(--card-border); border-radius: 22px; background: var(--card); overflow: hidden; }
+.profile h3 { margin-bottom: 18px; font-size: 1.4rem; font-weight: 500; }
+.profile-text { padding: 44px 40px; background: linear-gradient(160deg, color-mix(in srgb, var(--sky) 17%, transparent), color-mix(in srgb, var(--violet) 13%, transparent)); }
+.profile-text p { margin: 0 0 16px; font-size: 17px; line-height: 1.7; color: var(--muted); }
+.profile-text .profile-big { font: 500 1.6rem/1.4 var(--display); color: var(--text); margin-bottom: 20px; }
+.profile-text p:last-child { margin: 0; }
+.profile-facts { padding: 44px 40px; }
+.profile-facts ul { display: grid; gap: 22px; }
+.profile-facts li { display: flex; align-items: center; gap: 16px; }
+.profile-facts p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--card-border); background: var(--field); }
 .stat { display: flex; align-items: center; gap: 16px; padding: 28px 24px; }
 .stat + .stat { border-left: 1px solid var(--card-border); }
 .stat .num, .stat .unit { font-family: var(--display); font-weight: 600; line-height: 1.1; color: var(--topic); font-variant-numeric: tabular-nums; }
@@ -279,21 +290,9 @@ a.card:hover { border-color: var(--accent); }
 .stat .unit { font-size: 1.2rem; }
 .stat .unit:not(:empty) { margin-left: 7px; }
 .stat p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
-.stat:nth-child(2) .ico, .way li:nth-child(2) .ico, .fact:nth-child(2) .ico, .job-list li:nth-child(3n + 2) .ico, .skill-card:nth-child(3n + 2) .ico { --c: var(--violet); }
-.stat:nth-child(3) .ico, .way li:nth-child(3) .ico, .fact:nth-child(3) .ico, .job-list li:nth-child(3n) .ico, .skill-card:nth-child(3n) .ico { --c: var(--mint); }
-.stat:nth-child(4) .ico { --c: var(--coral); }
-/* Three steps that lead into each other */
-.way { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; margin: 0 0 72px; padding: 0; }
-.way li { position: relative; padding: 32px 28px; border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); }
-.way li + li::before { content: ""; position: absolute; right: calc(100% + 8px); top: 50%; width: 40px; height: 14px; margin-top: -7px; background: var(--topic); clip-path: polygon(0 42%, 78% 42%, 78% 0, 100% 50%, 78% 100%, 78% 58%, 0 58%); }
-.way .ico { width: 60px; height: 60px; border-radius: 18px; margin-bottom: 20px; }
-.way .ico svg { width: 30px; height: 30px; }
-.way h3 { font-size: 1.4rem; font-weight: 500; }
-.way p { margin: 0; color: var(--muted); }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.fact { display: flex; gap: 16px; padding: 22px; border-radius: var(--radius); background: var(--field); border: 1px solid var(--card-border); }
-.fact h3 { margin-bottom: 6px; font-size: 1.1rem; font-weight: 500; }
-.fact p { margin: 0; font-size: 15px; color: var(--muted); }
+.stat:nth-child(2) .ico, .profile-facts li:nth-child(2) .ico, .job-list li:nth-child(3n + 2) .ico, .skill-card:nth-child(3n + 2) .ico { --c: var(--violet); }
+.stat:nth-child(3) .ico, .profile-facts li:nth-child(3) .ico, .job-list li:nth-child(3n) .ico, .skill-card:nth-child(3n) .ico { --c: var(--mint); }
+.stat:nth-child(4) .ico, .profile-facts li:nth-child(4) .ico { --c: var(--coral); }
 
 /* ============ SKILLS ============ */
 .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
@@ -657,10 +656,7 @@ a.card:hover { border-color: var(--accent); }
   .skills-grid, .repo-grid, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { border-left: 0; }
   .stat:nth-child(n + 3) { border-top: 1px solid var(--card-border); }
-  .way, .facts, .edu, .job { grid-template-columns: minmax(0, 1fr); }
-  .way li { display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 22px; }
-  .way .ico { grid-row: 1 / 3; margin: 0; }
-  .way li + li::before { right: auto; left: 38px; top: -36px; transform: rotate(90deg); }
+  .profile, .edu, .job { grid-template-columns: minmax(0, 1fr); }
   .section-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .motif { order: -1; height: 90px; }
   .kbd-btn span { display: none; }
@@ -682,11 +678,10 @@ a.card:hover { border-color: var(--accent); }
   .section-head { margin-bottom: 40px; }
   .section .fx { display: none; }
   .skills-grid, .repo-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .stats, .way { margin-bottom: 48px; }
+  .profile-text, .profile-facts { padding: 28px 22px; }
+  .profile-text .profile-big { font-size: 1.35rem; }
   .stat { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 18px; }
   .card { padding: 24px 22px; }
-  .way li { padding: 24px 20px; column-gap: 16px; }
-  .facts { gap: 16px; }
   .job-side { padding: 28px 22px; }
   .job-list { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 28px 22px; }
   .edu { gap: 20px; }
