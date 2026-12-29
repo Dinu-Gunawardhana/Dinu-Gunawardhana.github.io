@@ -2,7 +2,7 @@
 
 Hi, I'm Dinushi. This is my portfolio website.
 
-**See it live: https://dinu-gunawardhana.github.io/**
+**See it live: https://dinu-gunawardhana.github.io/index.html**
 
 I'm an IT undergraduate at Uva Wellassa University with six months of hands-on IT support experience. I'm now working towards cloud and DevOps, and this site is where I share what I build and learn along the way.
 
