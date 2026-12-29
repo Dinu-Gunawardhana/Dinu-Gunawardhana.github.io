@@ -392,6 +392,7 @@ const commands = [
   { label: 'Go to Certifications', hint: 'section', run: () => go('#certs') },
   { label: 'Contact me', hint: 'section', run: () => go('#contact') },
   { label: 'Azure Task Board case study', hint: 'project', run: () => (location.href = 'projects/azure-taskboard.html') },
+  { label: 'Linux NAS case study', hint: 'project', run: () => (location.href = 'projects/linux-nas-backup.html') },
   { label: 'Wazuh SIEM case study', hint: 'project', run: () => (location.href = 'projects/wazuh-siem.html') },
   { label: 'Download CV', hint: 'file', run: () => (location.href = 'assets/Dinushi_Gunawardhana_CV.pdf') },
   { label: 'Open GitHub', hint: 'link', run: () => open('https://github.com/Dinu-Gunawardhana', '_blank') },

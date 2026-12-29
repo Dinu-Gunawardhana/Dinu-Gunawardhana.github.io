@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linux NAS with Automated, Monitored Backups | Dinushi Gunawardhana</title>
+  <meta name="description" content="Case study: a private Linux file server on Azure that backs up to a second server, checks each copy and reports by chat message." />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+</head>
+<body>
+  <article class="case">
+    <a class="back" href="../index.html#projects">← Back to projects</a>
+    <p class="eyebrow">Case study · Automation and Cloud</p>
+    <h1>Linux NAS with Automated, Monitored Backups</h1>
+    <ul class="meta stack"><li>Ubuntu</li><li>Azure</li><li>Terraform</li><li>Bash</li><li>rsync</li><li>cron</li><li>Samba</li><li>Tailscale</li><li>2026</li></ul>
+
+    <h2>1. Problem</h2>
+    <p>Files kept in one place are easy to lose, and a backup that fails quietly is just as risky. I wanted a second copy on a separate server, and a message about every backup.</p>
+
+    <h2>2. Architecture</h2>
+    <figure>
+      <div class="demo nas" data-demo="nas" data-disk="in" data-chat="ok" data-file="here">
+        <div class="nas-room">
+          <span class="nas-tag"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M7 16h11a4 4 0 0 0 .5-8A6.5 6.5 0 0 0 6 7a4.5 4.5 0 0 0 1 9z"/></svg>Azure lab, built with Terraform</span>
+          <div class="nas-box"><b>Main server</b><small>Shared folder</small>
+            <div class="nas-files"><span class="nas-file"><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M5 3h13l7 7v21H5zM18 3v7h7M10 17h10M10 23h10"/></svg>Report</span><span class="nas-file"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="3" y="6" width="24" height="22" rx="3"/><circle cx="10" cy="13" r="2.5"/><path d="M4 25l7-7 5 5 4-4 7 6"/></svg>Photo</span><span class="nas-file"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="4" y="5" width="22" height="24" rx="3"/><path d="M4 13h22M4 21h22M13 13v16"/></svg>Budget<span class="nas-back">Restored</span></span></div>
+          </div>
+          <div class="nas-wire" aria-hidden="true"><i></i><i></i><i></i><span class="nas-x"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></span></div>
+          <div class="nas-box"><b>Backup server</b><small>Keeps the newest 14 copies</small><svg class="nas-disk" viewBox="0 0 150 132" aria-hidden="true"><g class=""><path class="side" d="M15 94v16c0 9 27 16 60 16s60-7 60-16v-16z"/><ellipse class="lid" cx="75" cy="94" rx="60" ry="16"/></g><g class=""><path class="side" d="M15 70v16c0 9 27 16 60 16s60-7 60-16v-16z"/><ellipse class="lid" cx="75" cy="70" rx="60" ry="16"/></g><g class=""><path class="side" d="M15 46v16c0 9 27 16 60 16s60-7 60-16v-16z"/><ellipse class="lid" cx="75" cy="46" rx="60" ry="16"/></g><g class="new"><path class="side" d="M15 22v16c0 9 27 16 60 16s60-7 60-16v-16z"/><ellipse class="lid" cx="75" cy="22" rx="60" ry="16"/></g></svg></div>
+        </div>
+        <div class="nas-low">
+          <div><span class="demo-say">Files are copied to a second server, checked, and reported in a chat message.</span>
+            <div class="demo-btns"><button type="button" data-act="backup">Run a backup</button><button type="button" data-act="plug">Unplug the disk</button><button type="button" data-act="restore">Restore a file</button><button type="button" class="demo-play">Play demo</button></div>
+          </div>
+          <div class="nas-chat"><span class="nas-bot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1"/></svg></span>
+            <div class="nas-msgs">
+              <div class="nas-msg wait"><b>Chat messages</b>The result of each backup appears here.</div>
+              <div class="nas-msg ok"><b>Backup finished</b>Your files are safely copied.<em><span>✓ Connected</span><span>✓ Disks ready</span><span>✓ Sizes match</span></em></div>
+              <div class="nas-msg bad"><b>Backup failed</b>The backup disk is not mounted.<em>Fix the problem, then run it again.</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>A lab with two Ubuntu servers on Azure: one shares the files, the other keeps the backups.</figcaption>
+    </figure>
+
+    <h2>3. What I built</h2>
+    <ul>
+      <li>Terraform code that creates both servers, their disks, the network and the firewall.</li>
+      <li>A shared folder that opens in Windows File Explorer.</li>
+      <li>A Bash script that backs up, checks and restores files. It is scheduled with <code>cron</code> for 02:00 every day.</li>
+      <li>Backups that save space: files that did not change are stored only once, and the newest 14 backups are kept.</li>
+      <li>A separate daily check that warns me if the last backup is too old or a disk is nearly full.</li>
+    </ul>
+
+    <h2>4. Security considerations</h2>
+    <ul>
+      <li>The backup server has no public address and no internet access. Only the main server can reach it.</li>
+      <li>The shared folder is private: it opens through Tailscale, never from the open internet.</li>
+      <li>The backup user has no password and no admin rights.</li>
+      <li>The chat address is a secret that only the root user can read.</li>
+    </ul>
+
+    <h2>5. Testing and evidence</h2>
+    <p>I tested it on the real servers. First, I added files from Windows and ran a backup.</p>
+    <figure>
+      <img class="shot" src="../assets/img/linux-nas-backup/finished.webp" alt="Green chat card: Backup finished, 3 new files, connection, disks and sizes all checked" loading="lazy" width="346" height="308" />
+      <figcaption>The backup finished, and every check passed.</figcaption>
+    </figure>
+    <p>Next, I disconnected the backup disk on purpose. The backup stopped safely and told me why. After I connected the disk again, the next backup worked.</p>
+    <figure>
+      <img class="shot" src="../assets/img/linux-nas-backup/failed.webp" alt="Red chat card: Backup failed because the backup disk is not mounted, with the command to run after fixing it" loading="lazy" width="586" height="184" />
+      <figcaption>The warning gives the reason and the next step.</figcaption>
+    </figure>
+    <p>Last, I restored a file from the backup.</p>
+    <figure>
+      <img class="shot" src="../assets/img/linux-nas-backup/restore.webp" alt="Terminal showing the restore command bringing back hello.txt into a separate restored folder" loading="lazy" width="828" height="127" />
+      <figcaption>The restored file goes into its own folder, so nothing is overwritten.</figcaption>
+    </figure>
+
+    <h2>6. Results</h2>
+    <ul>
+      <li>Files are kept on two separate servers.</li>
+      <li>Each backup reports success or failure in a clear message.</li>
+      <li>Restoring a file takes one command.</li>
+    </ul>
+
+    <h2>7. What I'd do next</h2>
+    <ul>
+      <li>Keep another copy in a different Azure region.</li>
+      <li>Protect old backups, so they stay safe even if someone takes over the main server.</li>
+    </ul>
+
+    <h2>8. Links</h2>
+    <p><a class="accent" href="https://github.com/Dinu-Gunawardhana/linux-nas-backup" target="_blank" rel="noopener">Code on GitHub →</a></p>
+  </article>
+  <script src="../assets/js/demos.js"></script>
+</body>
+</html>

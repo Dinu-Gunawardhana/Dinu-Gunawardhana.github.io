@@ -32,7 +32,21 @@
 
     <h2>2. Architecture</h2>
     <figure>
-      <div class="placeholder">Add your diagram here (draw.io or Excalidraw, exported as SVG)</div>
+      <div class="demo" data-demo="wazuh">
+        <div class="rd">
+          <div class="rd-dish"><div class="rd-sweep"></div>
+            <svg class="rd-link" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M69 68L58 58"/></svg>
+            <div class="rd-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Wazuh</div>
+            <div class="rd-node" style="--x:74%;--y:25%"><span><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="3" y="3" width="20" height="13" rx="2"/><path d="M9 21h8M13 16v5"/></svg></span>Windows</div><div class="rd-node" style="--x:74%;--y:73%"><span><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="3" y="3" width="20" height="8" rx="2"/><rect x="3" y="13" width="20" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span>Linux</div><div class="rd-node" style="--x:26%;--y:73%"><span><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="3" y="3" width="20" height="13" rx="2"/><path d="M9 21h8M13 16v5"/></svg></span>Windows</div><div class="rd-node" style="--x:26%;--y:25%"><span><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="3" y="3" width="20" height="8" rx="2"/><rect x="3" y="13" width="20" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span>Linux</div>
+          </div>
+          <div class="rd-side">
+            <div class="rd-board"><b>One dashboard</b><div class="rd-row">Scheduled scan<small>Clean</small></div><div class="rd-row alert">Test virus found on Linux<small>Alert</small></div></div>
+            <div><span class="demo-say">Every device is scanned, and all the results appear in one place.</span>
+              <div class="demo-btns"><button type="button" data-act="scan">Scan the devices</button><button type="button" data-act="virus">Add a test virus</button><button type="button" class="demo-play">Play demo</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <figcaption>Endpoints (Windows and Linux) run the Wazuh agent and ClamAV. Agents forward ClamAV logs to the Wazuh manager, which raises alerts on the dashboard.</figcaption>
     </figure>
 
@@ -59,10 +73,6 @@
 
     <h2>5. Testing and evidence</h2>
     <p>I used the harmless EICAR test file to confirm detection end to end: ClamAV flagged the file, the agent forwarded the log, and Wazuh raised an alert within seconds.</p>
-    <figure>
-      <div class="placeholder">Add a screenshot of the EICAR alert in the Wazuh dashboard</div>
-      <figcaption>EICAR test detection shown in Wazuh (lab environment).</figcaption>
-    </figure>
 
     <h2>6. Results</h2>
     <ul>
@@ -77,9 +87,7 @@
       <li>Enable File Integrity Monitoring on critical folders.</li>
       <li>Forward AWS CloudTrail logs so one SIEM covers on-prem and cloud.</li>
     </ul>
-
-    <h2>8. Links</h2>
-    <p><a class="accent" href="https://github.com/Dinu-Gunawardhana" target="_blank" rel="noopener">Lab configs on GitHub →</a></p>
   </article>
+  <script src="../assets/js/demos.js"></script>
 </body>
 </html>

@@ -11,11 +11,13 @@ Plain HTML, CSS and JavaScript: no frameworks, no build step, so it deploys as-i
 portfolio-site/
 ├── index.html                  ← the main page (edit your text here)
 ├── projects/azure-taskboard.html ← Azure Task Board case study, with diagram and screenshots
+├── projects/linux-nas-backup.html ← Linux NAS case study, with diagram and screenshots
 ├── projects/wazuh-siem.html    ← case study template (copy for each project)
 ├── assets/
 │   ├── css/style.css           ← all styling; colours are at the top
 │   ├── js/main.js              ← all interactive features
-│   ├── js/flow.js              ← plays the step-by-step project story
+│   ├── js/flow.js              ← plays the Azure Task Board story
+│   ├── js/demos.js             ← the other project scenes: backup room, radar, quick jobs, sorting belt
 │   └── img/                    ← favicon, avatar placeholder, social preview image
 ├── 404.html                    ← custom "page not found"
 ├── .github/workflows/pages.yml ← auto-deploy to GitHub Pages

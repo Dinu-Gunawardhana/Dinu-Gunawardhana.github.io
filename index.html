@@ -118,10 +118,8 @@
           <div class="term-panel" data-panel="projects">
             <p class="term-cmd">ls projects/</p>
             <p class="term-out"><a href="projects/azure-taskboard.html">azure-taskboard</a></p>
+            <p class="term-out"><a href="projects/linux-nas-backup.html">linux-nas</a></p>
             <p class="term-out"><a href="projects/wazuh-siem.html">wazuh-siem</a></p>
-            <p class="term-out"><a href="#projects">linux-nas</a></p>
-            <p class="term-out"><a href="#projects">secure-remote-access</a></p>
-            <p class="term-out"><a href="#projects">device-imaging</a></p>
           </div>
           <div class="term-panel" data-panel="skills">
             <p class="term-cmd">cat skills.txt</p>
@@ -160,7 +158,7 @@
       </div>
       <div class="stats reveal" role="group" aria-label="Highlights">
       <div class="stat"><span class="num" data-count="6">0</span><span class="unit">months</span><p>industry internship as an IT Support Engineer</p></div>
-      <div class="stat"><span class="num" data-count="5">0</span><span class="unit"></span><p>infrastructure projects delivered</p></div>
+      <div class="stat"><span class="num" data-count="5">0</span><span class="unit"></span><p>projects delivered</p></div>
       <div class="stat"><span class="num" data-count="4">0</span><span class="unit">OS</span><p>platforms installed, imaged and supported</p></div>
       <div class="stat"><span class="num" data-count="5">0</span><span class="unit"></span><p>leadership and volunteer roles</p></div>
       </div>
@@ -287,7 +285,6 @@
         <button class="chip active" data-filter="all">All</button>
         <button class="chip" data-filter="security">Security</button>
         <button class="chip" data-filter="cloud">Cloud</button>
-        <button class="chip" data-filter="networking">Networking</button>
         <button class="chip" data-filter="automation">Automation</button>
         <button class="chip" data-filter="support">IT Support</button>
         <button class="chip" data-filter="academic">Academic</button>
@@ -344,43 +341,88 @@
         <article class="project step done" data-tags="automation cloud">
           <div class="project-top"><span class="badge badge-auto">Automation</span><span class="project-year">2026</span></div>
           <h3>Linux NAS with Automated, Monitored Backups</h3>
-          <p>Ubuntu Server NAS on a Raspberry Pi with persistent mounts, daily rsync backups and status alerts sent to team chat by webhook.</p>
-          <ul class="stack"><li>Ubuntu</li><li>rsync</li><li>cron</li><li>Webhooks</li></ul>
-          <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
-        </article>
-        <article class="project step done" data-tags="automation support">
-          <div class="project-top"><span class="badge badge-auto">Automation</span><span class="project-year">2026</span></div>
-          <h3>IT Operations Automation</h3>
-          <p>Bash scripts for Wi-Fi password rotation and storage and backup health checks, plus file sync automated with rclone.</p>
-          <ul class="stack"><li>Bash</li><li>rclone</li><li>cron</li></ul>
-          <a class="project-link" href="https://github.com/Dinu-Gunawardhana" target="_blank" rel="noopener">View on GitHub →</a>
-        </article>
-        <article class="project step done" data-tags="networking security">
-          <div class="project-top"><span class="badge badge-net">Networking</span><span class="project-year">2026</span></div>
-          <h3>Secure Remote Access &amp; Network Authentication</h3>
-          <p>Set up WireGuard VPN and Cloudflare Tunnels for remote access without exposing ports, and daloRADIUS for centralised network authentication.</p>
-          <ul class="stack"><li>WireGuard</li><li>Cloudflare</li><li>RADIUS</li></ul>
-          <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
-        </article>
-        <article class="project step done" data-tags="support">
-          <div class="project-top"><span class="badge badge-sup">IT Support</span><span class="project-year">2026</span></div>
-          <h3>Standardised Device Imaging &amp; Onboarding</h3>
-          <p>Documented imaging for Windows 11, Ubuntu and ARM devices, and a secure onboarding and offboarding checklist for Google Workspace accounts.</p>
-          <ul class="stack"><li>Windows</li><li>Ubuntu</li><li>Google Workspace</li></ul>
-          <a class="project-link" href="#" aria-disabled="true">Case study coming soon</a>
+          <p>A private file server on Azure that copies its files to a second server and reports each backup in a chat message. Built as a lab with two Ubuntu servers.</p>
+          <ul class="stack"><li>Ubuntu</li><li>Azure</li><li>Terraform</li><li>Bash</li><li>rsync</li><li>cron</li><li>Samba</li></ul>
+          <div class="demo nas" data-demo="nas" data-disk="in" data-chat="ok" data-file="here">
+            <div class="nas-room">
+              <span class="nas-tag"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M7 16h11a4 4 0 0 0 .5-8A6.5 6.5 0 0 0 6 7a4.5 4.5 0 0 0 1 9z"/></svg>Azure lab, built with Terraform</span>
+              <div class="nas-box"><b>Main server</b><small>Shared folder</small>
+                <div class="nas-files"><span class="nas-file"><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M5 3h13l7 7v21H5zM18 3v7h7M10 17h10M10 23h10"/></svg>Report</span><span class="nas-file"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="3" y="6" width="24" height="22" rx="3"/><circle cx="10" cy="13" r="2.5"/><path d="M4 25l7-7 5 5 4-4 7 6"/></svg>Photo</span><span class="nas-file"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="4" y="5" width="22" height="24" rx="3"/><path d="M4 13h22M4 21h22M13 13v16"/></svg>Budget<span class="nas-back">Restored</span></span></div>
+              </div>
+              <div class="nas-wire" aria-hidden="true"><i></i><i></i><i></i><span class="nas-x"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></span></div>
+              <div class="nas-box"><b>Backup server</b><small>Keeps the newest 14 copies</small><svg class="nas-disk" viewBox="0 0 150 132" aria-hidden="true"><g class=""><path class="side" d="M15 94v16c0 9 27 16 60 16s60-7 60-16v-16z"/><ellipse class="lid" cx="75" cy="94" rx="60" ry="16"/></g><g class=""><path class="side" d="M15 70v16c0 9 27 16 60 16s60-7 60-16v-16z"/><ellipse class="lid" cx="75" cy="70" rx="60" ry="16"/></g><g class=""><path class="side" d="M15 46v16c0 9 27 16 60 16s60-7 60-16v-16z"/><ellipse class="lid" cx="75" cy="46" rx="60" ry="16"/></g><g class="new"><path class="side" d="M15 22v16c0 9 27 16 60 16s60-7 60-16v-16z"/><ellipse class="lid" cx="75" cy="22" rx="60" ry="16"/></g></svg></div>
+            </div>
+            <div class="nas-low">
+              <div><span class="demo-say">Files are copied to a second server, checked, and reported in a chat message.</span>
+                <div class="demo-btns"><button type="button" data-act="backup">Run a backup</button><button type="button" data-act="plug">Unplug the disk</button><button type="button" data-act="restore">Restore a file</button><button type="button" class="demo-play">Play demo</button></div>
+              </div>
+              <div class="nas-chat"><span class="nas-bot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1"/></svg></span>
+                <div class="nas-msgs">
+                  <div class="nas-msg wait"><b>Chat messages</b>The result of each backup appears here.</div>
+                  <div class="nas-msg ok"><b>Backup finished</b>Your files are safely copied.<em><span>✓ Connected</span><span>✓ Disks ready</span><span>✓ Sizes match</span></em></div>
+                  <div class="nas-msg bad"><b>Backup failed</b>The backup disk is not mounted.<em>Fix the problem, then run it again.</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-links">
+            <a class="project-link" href="projects/linux-nas-backup.html">Read case study →</a>
+            <a class="project-link" href="https://github.com/Dinu-Gunawardhana/linux-nas-backup" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
         </article>
         <article class="project step done" data-tags="security">
           <div class="project-top"><span class="badge badge-sec">Security</span><span class="project-year">2026</span></div>
           <h3>Centralised Endpoint Security with Wazuh SIEM</h3>
           <p>Integrated ClamAV with Wazuh to monitor antivirus logs from Windows and Linux devices in one place, with scheduled scans, alerts and detection testing.</p>
           <ul class="stack"><li>Wazuh</li><li>ClamAV</li><li>Linux</li><li>Windows</li></ul>
+          <div class="demo" data-demo="wazuh">
+            <div class="rd">
+              <div class="rd-dish"><div class="rd-sweep"></div>
+                <svg class="rd-link" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M69 68L58 58"/></svg>
+                <div class="rd-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Wazuh</div>
+                <div class="rd-node" style="--x:74%;--y:25%"><span><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="3" y="3" width="20" height="13" rx="2"/><path d="M9 21h8M13 16v5"/></svg></span>Windows</div><div class="rd-node" style="--x:74%;--y:73%"><span><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="3" y="3" width="20" height="8" rx="2"/><rect x="3" y="13" width="20" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span>Linux</div><div class="rd-node" style="--x:26%;--y:73%"><span><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="3" y="3" width="20" height="13" rx="2"/><path d="M9 21h8M13 16v5"/></svg></span>Windows</div><div class="rd-node" style="--x:26%;--y:25%"><span><svg viewBox="0 0 26 24" aria-hidden="true"><rect x="3" y="3" width="20" height="8" rx="2"/><rect x="3" y="13" width="20" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span>Linux</div>
+              </div>
+              <div class="rd-side">
+                <div class="rd-board"><b>One dashboard</b><div class="rd-row">Scheduled scan<small>Clean</small></div><div class="rd-row alert">Test virus found on Linux<small>Alert</small></div></div>
+                <div><span class="demo-say">Every device is scanned, and all the results appear in one place.</span>
+                  <div class="demo-btns"><button type="button" data-act="scan">Scan the devices</button><button type="button" data-act="virus">Add a test virus</button><button type="button" class="demo-play">Play demo</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
           <a class="project-link" href="projects/wazuh-siem.html">Read case study →</a>
+        </article>
+        <article class="project step done" data-tags="automation support">
+          <div class="project-top"><span class="badge badge-auto">Automation</span><span class="project-year">2026</span></div>
+          <h3>IT Operations Automation</h3>
+          <p>Bash scripts for Wi-Fi password rotation and storage and backup health checks, plus file sync automated with rclone.</p>
+          <ul class="stack"><li>Bash</li><li>rclone</li><li>cron</li></ul>
+          <div class="demo" data-demo="ops">
+            <div class="ops">
+              <button type="button" class="op" data-act="wifi" style="--c:var(--amber)"><span class="op-art"><span class="op-keys" aria-hidden="true"><span class="op-key">K</span><span class="op-key">7</span><span class="op-key">R</span><span class="op-key">M</span><span class="op-key">4</span><span class="op-key">X</span></span></span>Changes the Wi-Fi password</button>
+              <button type="button" class="op" data-act="health" style="--c:var(--accent-3)"><span class="op-art"><svg viewBox="0 0 190 78" aria-hidden="true"><path class="op-beat" pathLength="1" d="M4 42h46l9-22 16 44 14-34 7 12h18M136 42l9 9 18-20"/></svg></span>Checks storage and backups</button>
+              <button type="button" class="op" data-act="sync" style="--c:var(--accent)"><span class="op-art"><svg viewBox="0 0 190 78" aria-hidden="true"><path d="M12 26v36h48V30H34l-5-6H12z"/><path d="M130 26v36h48V30H152l-5-6H130z"/><path stroke-dasharray="3 7" d="M68 46h54"/><path class="op-doc" fill="var(--bg)" d="M142 36h16l7 7v14h-23z"/></svg></span>Keeps files in sync</button>
+            </div>
+            <div class="demo-btns demo-end"><button type="button" class="demo-play">Play demo</button></div>
+          </div>
         </article>
         <article class="project step done" data-tags="academic">
           <div class="project-top"><span class="badge badge-acad">Academic</span><span class="project-year">2025 to 2026</span></div>
           <h3>AI-Based Tomato Ripeness Detection, Sorting &amp; Shelf-Life Estimation</h3>
           <p>Undergraduate group research at Uva Wellassa University. I helped collect and label the image dataset for a five-class ripeness detection system, led shelf-life estimation and KPI dashboard integration, and supported conveyor prototype testing.</p>
           <ul class="stack"><li>Computer vision</li><li>Dataset labelling</li><li>KPI dashboard</li><li>Prototype testing</li></ul>
+          <div class="demo tm" data-demo="tomato">
+            <div class="tm-line" aria-hidden="true"><div class="tm-beam"></div>
+              <svg class="tm-cam" viewBox="0 0 108 56" aria-hidden="true"><path d="M54 0v14"/><rect x="24" y="14" width="60" height="32" rx="8"/><circle cx="54" cy="30" r="9"/><path d="M74 22h.01"/></svg>
+              <div class="tm-belt"></div>
+              <div class="tm-row"><svg viewBox="0 0 76 76" aria-hidden="true"><ellipse cx="38" cy="43" rx="33" ry="30" fill="#6fa05a"/><ellipse cx="26" cy="33" rx="8" ry="5" fill="#fff" opacity=".28" transform="rotate(-28 26 33)"/><path d="M38 17l5 6 10-2-6 8 5 7-10-3-4 6-4-6-10 3 5-7-6-8 10 2z" fill="#4c7a45"/><path d="M38 20q-1-8 5-12" stroke="#4c7a45" stroke-width="4" fill="none"/></svg><svg viewBox="0 0 76 76" aria-hidden="true"><ellipse cx="38" cy="43" rx="33" ry="30" fill="#b3b257"/><ellipse cx="26" cy="33" rx="8" ry="5" fill="#fff" opacity=".28" transform="rotate(-28 26 33)"/><path d="M38 17l5 6 10-2-6 8 5 7-10-3-4 6-4-6-10 3 5-7-6-8 10 2z" fill="#4c7a45"/><path d="M38 20q-1-8 5-12" stroke="#4c7a45" stroke-width="4" fill="none"/></svg><svg viewBox="0 0 76 76" aria-hidden="true"><ellipse cx="38" cy="43" rx="33" ry="30" fill="#dba24f"/><ellipse cx="26" cy="33" rx="8" ry="5" fill="#fff" opacity=".28" transform="rotate(-28 26 33)"/><path d="M38 17l5 6 10-2-6 8 5 7-10-3-4 6-4-6-10 3 5-7-6-8 10 2z" fill="#4c7a45"/><path d="M38 20q-1-8 5-12" stroke="#4c7a45" stroke-width="4" fill="none"/></svg><svg viewBox="0 0 76 76" aria-hidden="true"><ellipse cx="38" cy="43" rx="33" ry="30" fill="#dd7c4d"/><ellipse cx="26" cy="33" rx="8" ry="5" fill="#fff" opacity=".28" transform="rotate(-28 26 33)"/><path d="M38 17l5 6 10-2-6 8 5 7-10-3-4 6-4-6-10 3 5-7-6-8 10 2z" fill="#4c7a45"/><path d="M38 20q-1-8 5-12" stroke="#4c7a45" stroke-width="4" fill="none"/></svg><svg viewBox="0 0 76 76" aria-hidden="true"><ellipse cx="38" cy="43" rx="33" ry="30" fill="#cf5148"/><ellipse cx="26" cy="33" rx="8" ry="5" fill="#fff" opacity=".28" transform="rotate(-28 26 33)"/><path d="M38 17l5 6 10-2-6 8 5 7-10-3-4 6-4-6-10 3 5-7-6-8 10 2z" fill="#4c7a45"/><path d="M38 20q-1-8 5-12" stroke="#4c7a45" stroke-width="4" fill="none"/></svg></div>
+            </div>
+            <div class="tm-low">
+              <div class="tm-crates"><button type="button" class="tm-crate" data-act="s1" style="--t:#6fa05a">Stage 1</button><button type="button" class="tm-crate" data-act="s2" style="--t:#b3b257">Stage 2</button><button type="button" class="tm-crate" data-act="s3" style="--t:#dba24f">Stage 3</button><button type="button" class="tm-crate" data-act="s4" style="--t:#dd7c4d">Stage 4</button><button type="button" class="tm-crate" data-act="s5" style="--t:#cf5148">Stage 5</button></div>
+              <div class="tm-read"><span class="tm-stage">Stage 3 of 5</span><div class="tm-bar"></div><span class="tm-life">Shelf life: medium</span></div>
+            </div>
+            <div class="tm-foot"><span class="demo-say">A camera checks each tomato, sorts it and estimates its shelf life.</span><div class="demo-btns"><button type="button" class="demo-play">Play demo</button></div></div>
+          </div>
           <a class="project-link" href="#" aria-disabled="true">Academic research project</a>
         </article>
       </div>
@@ -441,7 +483,7 @@
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Dinushi Gunawardhana · Built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
+    <p>© <span id="year"></span> Dinushi Gunawardhana</p>
     <a href="#top">Back to top ↑</a>
   </footer>
 
@@ -453,6 +495,7 @@
   </dialog>
 
   <script src="assets/js/flow.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
   <script src="assets/js/main.js" defer onerror="document.documentElement.classList.remove('will-type')"></script>
 </body>
 </html>
