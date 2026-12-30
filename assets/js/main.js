@@ -156,7 +156,7 @@ if (!CSS.supports('animation-timeline: view()')) {
   const ICON = {
     laptop: 'M4 5h16v11H4zM2 20h20', server: 'M4 4h16v7H4zM4 13h16v7H4zM8 7.5h.01M8 16.5h.01',
     wifi: 'M3 9a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.8a3 3 0 0 1 4 0M12 20h.01', disk: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3zM4 6c0 1.7 3.6 3 8 3s8-1.3 8-3',
-    box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9', mail: 'M3 6h18v12H3zM3 7l9 6 9-6', code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14', check: 'M4 12.5l5 5L20 6.5',
+    box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9', mail: 'M3 6h18v12H3zM3 7l9 6 9-6', person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c0-4 3.3-6 7.5-6s7.5 2 7.5 6', heart: 'M12 20S4 15 4 9a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 6-8 11-8 11z', flag: 'M6 21V4M6 5h12l-3 4 3 4H6', code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14', check: 'M4 12.5l5 5L20 6.5',
     cloud: 'M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 10.5a3.8 3.8 0 0 1-.5 7.5z'
   };
   const el = (svg, tag, at) => {
@@ -226,6 +226,7 @@ if (!CSS.supports('animation-timeline: view()')) {
     cloud: network('.contact-form'),
     mail: row(['laptop', 'cloud', 'mail']),
     devices: row(['laptop', 'wifi', 'server']),
+    people: row(['person', 'heart', 'flag']),
     pipeline: row(['code', 'box', 'check', 'cloud']),
     // A chip with signals running through it
     chip(svg) {
@@ -313,7 +314,6 @@ if (!CSS.supports('animation-timeline: view()')) {
     'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9', 'M5 7l5 5-5 5M12 17h7', 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14'].map(d => new Path2D(d));
   const REACH = 200, EDGE = 60;
   const words = $$('.hero h1, .hero .lead, .section-head > div, .contact h2, .contact .lead');
-  const glass = $$('.card, .profile, .job, .show, .terminal, .contact-form, .copy-email');
   let w, h, nodes = [], lights = [], colours, last = 0;
   const theme = () => {
     const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue(n).trim();
@@ -372,7 +372,7 @@ if (!CSS.supports('animation-timeline: view()')) {
       if (b.bottom > 0 && b.top < h) for (const m of [28, 20, 12, 4]) g.fillRect(b.left - m, b.top - m, b.width + m * 2, b.height + m * 2);
     });
     g.globalAlpha = .8;
-    glass.forEach(e => {
+    $$('.card, .profile, .job, .show, .vol, .terminal, .contact-form, .copy-email').forEach(e => {   // looked up each time: the GitHub cards arrive later
       const b = e.getBoundingClientRect();
       if (b.bottom > 0 && b.top < h) g.fillRect(b.left, b.top, b.width, b.height);
     });
@@ -436,7 +436,14 @@ $$('[data-count]').forEach(el => countIO.observe(el));
   $('.show').classList.add('ready');
 }
 
-/* ---------- Live GitHub repos ---------- */
+/* ---------- Live GitHub repos ----------
+   A description written on GitHub is shown first; these are used while a repository has none. */
+const ABOUT_REPO = {
+  'linux-nas-backup': 'File server on Azure that backs itself up every day, checks each copy and reports to team chat.',
+  'dinu-gunawardhana.github.io': 'My portfolio website, built with HTML, CSS and JavaScript and hosted on GitHub Pages.',
+  'azure-taskboard': 'Task board app in Docker on Azure, with automatic testing, deployment and monitoring.',
+  'first-selenium-project-login-automation': 'Automated login tests for a practice website, written in Java with Selenium and TestNG.'
+};
 async function loadRepos() {
   const grid = $('#repo-grid');
   try {
@@ -450,7 +457,7 @@ async function loadRepos() {
       a.className = 'card repo';
       a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
       const h = document.createElement('h3'); h.textContent = r.name.replace(/[-_]/g, ' ');
-      const p = document.createElement('p'); p.textContent = r.description || 'No description yet.';
+      const p = document.createElement('p'); p.textContent = r.description || ABOUT_REPO[r.name.toLowerCase()] || 'See the code on GitHub.';
       const m = document.createElement('div'); m.className = 'repo-meta';
       m.textContent = `${r.language || 'Docs'} · ★ ${r.stargazers_count} · updated ${new Date(r.pushed_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}`;
       a.append(h, p, m);
@@ -474,17 +481,40 @@ $$('.copy-email').forEach(btn => btn.addEventListener('click', async () => {
   setTimeout(() => (small.textContent = 'Click to copy'), 2000);
 }));
 
-/* ---------- Contact form: opens the visitor's email app with the message filled in ---------- */
-const form = $('#contact-form');
-form?.addEventListener('submit', e => {
-  e.preventDefault();
-  const status = form.querySelector('.form-status');
-  const data = new FormData(form);
-  const email = $('.copy-email').dataset.email;
-  const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`);
-  location.href = `mailto:${email}?subject=${encodeURIComponent('Portfolio enquiry from ' + data.get('name'))}&body=${body}`;
-  status.textContent = 'Opening your email app…';
-});
+/* ---------- Contact form: formsubmit.co delivers the message to the inbox ----------
+   If that does not work, the visitor gets three other ways and never loses the text. */
+{
+  const form = $('#contact-form'), status = $('.form-status', form), other = $('.form-other', form), send = $('[type="submit"]', form);
+  const say = (text, bad) => { status.textContent = text; status.classList.toggle('bad', !!bad); other.hidden = !bad; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const { name, email, message, _honey } = Object.fromEntries(new FormData(form));
+    if (_honey) return;
+    const to = $('.copy-email').dataset.email, subject = 'Portfolio message from ' + name;
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`), q = encodeURIComponent(subject);
+    $('[data-way="gmail"]', form).href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${q}&body=${body}`;
+    $('[data-way="app"]', form).href = `mailto:${to}?subject=${q}&body=${body}`;
+    send.disabled = true; say('Sending…');
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + to, {
+        method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, message, _subject: subject, _template: 'table' })
+      });
+      if (!res.ok || String((await res.json()).success) !== 'true') throw new Error('not sent');
+      form.reset(); say('Thank you. Your message has been sent.');
+    } catch {
+      say('Your message was not sent. Please use one of these instead:', true);
+    }
+    clearTimeout(timer); send.disabled = false;
+  });
+  $('[data-way="copy"]', form).addEventListener('click', async e => {
+    const d = new FormData(form), btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(`To: ${$('.copy-email').dataset.email}\n\n${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`); btn.textContent = 'Copied ✓'; }
+    catch { btn.textContent = 'Please copy it by hand'; }
+    setTimeout(() => (btn.textContent = 'Copy message'), 2500);
+  });
+}
 
 /* ---------- Command palette (Ctrl/Cmd + K) ---------- */
 const palette = $('#palette'), pInput = $('#palette-input'), pList = $('#palette-list');
@@ -494,6 +524,7 @@ const commands = [
   { label: 'Go to Experience', hint: 'section', run: () => go('#experience') },
   { label: 'Go to Projects', hint: 'section', run: () => go('#projects') },
   { label: 'Go to Education', hint: 'section', run: () => go('#education') },
+  { label: 'Go to Volunteering', hint: 'section', run: () => go('#volunteering') },
   { label: 'Contact me', hint: 'section', run: () => go('#contact') },
   { label: 'Azure Task Board case study', hint: 'project', run: () => (location.href = 'projects/azure-taskboard.html') },
   { label: 'Linux NAS case study', hint: 'project', run: () => (location.href = 'projects/linux-nas-backup.html') },
