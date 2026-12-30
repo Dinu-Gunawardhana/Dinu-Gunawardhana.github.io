@@ -305,6 +305,90 @@ if (!CSS.supports('animation-timeline: view()')) {
   drawings.forEach(d => io.observe(d.svg));
 })();
 
+/* ---------- Backdrop: a slow network of servers, clouds and containers behind the whole page ----------
+   Small lights travel along the links like data. It stops in a hidden tab and stays still with reduced motion. */
+(() => {
+  const cv = $('.backdrop'), g = cv.getContext('2d');
+  const ICONS = ['M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10.5a3.8 3.8 0 0 1-.5 7.5z', 'M4 4h16v7H4zM4 13h16v7H4zM8 7.5h.01M8 16.5h.01',
+    'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9', 'M5 7l5 5-5 5M12 17h7', 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14'].map(d => new Path2D(d));
+  const REACH = 200, EDGE = 60;
+  const words = $$('.hero h1, .hero .lead, .section-head > div, .contact h2, .contact .lead');
+  const glass = $$('.card, .profile, .job, .show, .terminal, .contact-form, .copy-email');
+  let w, h, nodes = [], lights = [], colours, last = 0;
+  const theme = () => {
+    const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue(n).trim();
+    colours = { line: v('--accent'), node: [v('--sky'), v('--violet'), v('--mint')] };
+  };
+  const size = () => {
+    const k = Math.min(devicePixelRatio || 1, 2), oldW = w;
+    w = innerWidth; h = innerHeight; cv.width = w * k; cv.height = h * k; g.setTransform(k, 0, 0, k, 0, 0);
+    if (oldW === w) return;   // a phone's address bar only changes the height
+    const n = Math.round(Math.min(64, Math.max(16, w * h / 24000)));
+    nodes = Array.from({ length: n }, (_, i) => {
+      const a = Math.random() * 6.28, v = 5 + Math.random() * 5;
+      return { x: Math.random() * w, y: Math.random() * h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: i % 3, icon: i % 4 ? null : ICONS[(i / 4) % ICONS.length] };
+    });
+    lights = [];
+  };
+  const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  function frame(dt) {
+    g.clearRect(0, 0, w, h);
+    nodes.forEach(n => {
+      n.x += n.vx * dt; n.y += n.vy * dt;
+      if (n.x < -EDGE) n.x = w + EDGE; if (n.x > w + EDGE) n.x = -EDGE;
+      if (n.y < -EDGE) n.y = h + EDGE; if (n.y > h + EDGE) n.y = -EDGE;
+    });
+    const links = [];
+    g.lineWidth = 1; g.strokeStyle = colours.line;
+    nodes.forEach((a, i) => { for (let j = i + 1; j < nodes.length; j++) {
+      const b = nodes[j], d = near(a, b);
+      if (d > REACH) continue;
+      links.push([a, b]);
+      g.globalAlpha = (1 - d / REACH) * .34;
+      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    } });
+    if (links.length && lights.length < nodes.length / 5 && Math.random() < dt * 2) {
+      const [a, b] = links[Math.floor(Math.random() * links.length)];
+      lights.push({ a, b, p: 0 });
+    }
+    g.fillStyle = colours.line;
+    lights = lights.filter(l => {
+      const d = near(l.a, l.b);
+      l.p += dt * 38 / Math.max(d, 40);
+      if (l.p >= 1 || d > REACH) return false;
+      g.globalAlpha = Math.min(1, l.p * 6, (1 - l.p) * 6) * .8 * Math.min(1, (REACH - d) / 30);
+      g.beginPath(); g.arc(l.a.x + (l.b.x - l.a.x) * l.p, l.a.y + (l.b.y - l.a.y) * l.p, 2, 0, 7); g.fill();
+      return true;
+    });
+    nodes.forEach(n => {
+      g.fillStyle = g.strokeStyle = colours.node[n.c];
+      if (!n.icon) { g.globalAlpha = .5; g.beginPath(); g.arc(n.x, n.y, 2.2, 0, 7); g.fill(); return; }
+      g.save(); g.globalAlpha = .5; g.translate(n.x - 12, n.y - 12); g.lineWidth = 1.5; g.lineCap = g.lineJoin = 'round'; g.stroke(n.icon); g.restore();
+    });
+    // Fade the network behind text and glass cards, so they stay easy to read (far lighter than a live blur)
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .3;
+    words.forEach(e => {
+      const b = e.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < h) for (const m of [28, 20, 12, 4]) g.fillRect(b.left - m, b.top - m, b.width + m * 2, b.height + m * 2);
+    });
+    g.globalAlpha = .8;
+    glass.forEach(e => {
+      const b = e.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < h) g.fillRect(b.left, b.top, b.width, b.height);
+    });
+    g.restore();
+  }
+  theme(); size(); frame(0);
+  addEventListener('resize', () => { size(); frame(0); });
+  new MutationObserver(() => { theme(); frame(0); }).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  if (reduceMotion) return;
+  const loop = t => {   // about 30 pictures a second is enough for this speed
+    if (t - last > 30) { frame(Math.min(.1, (t - last) / 1000)); last = t; }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+
 /* ---------- Count-up stats ---------- */
 const countIO = new IntersectionObserver(entries => {
   entries.forEach(en => {
@@ -323,15 +407,34 @@ const countIO = new IntersectionObserver(entries => {
 }, { threshold: 0.6 });
 $$('[data-count]').forEach(el => countIO.observe(el));
 
-/* ---------- Project filter ---------- */
-$$('.chip').forEach(chip => chip.addEventListener('click', () => {
-  $$('.chip').forEach(c => c.classList.toggle('active', c === chip));
-  const f = chip.dataset.filter;
-  const update = () => $$('.project').forEach(p => {
-    p.classList.toggle('is-hidden', f !== 'all' && !p.dataset.tags.split(' ').includes(f));
+/* ---------- Projects: a list with one project open at a time; the filter buttons shorten the list ---------- */
+{
+  const tabs = $$('.show-tabs button'), panels = $$('.show .project'), chips = $$('.chip');
+  const pick = (tab, focus) => {
+    tabs.forEach((t, n) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      panels[n].classList.toggle('on', on);
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach(t => t.addEventListener('click', () => pick(t)));
+  $('.show-tabs').addEventListener('keydown', e => {
+    const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!move) return;
+    e.preventDefault();
+    const list = tabs.filter(t => !t.hidden);
+    pick(list[(list.indexOf(document.activeElement) + move + list.length) % list.length], true);
   });
-  document.startViewTransition && !reduceMotion ? document.startViewTransition(update) : update();
-}));
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.toggle('active', c === chip));
+    const f = chip.dataset.filter;
+    tabs.forEach(t => { t.hidden = f !== 'all' && !t.dataset.tags.split(' ').includes(f); });
+    const open = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+    if (open.hidden) pick(tabs.find(t => !t.hidden));
+  }));
+  $('.show').classList.add('ready');
+}
 
 /* ---------- Live GitHub repos ---------- */
 async function loadRepos() {
